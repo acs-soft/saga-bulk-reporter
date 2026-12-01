@@ -17,7 +17,7 @@ The report count is exact ("38 de rapoarte" in the hero and both meta descriptio
 
 ## BulkBackup (`/tools/backup`)
 
-A second product's page lives in this repo: `tools/backup/index.html`, at <https://bulkreporter.ro/tools/backup> (BulkBackup, from the private `acs-soft/saga-backup-app`). It has its own screenshots, favicon and footer disclaimer, and no analytics or cookies.
+A second product's page lives in this repo: `tools/backup/index.html`, at <https://bulkreporter.ro/tools/backup> (BulkBackup, from the private `acs-soft/saga-backup-app`). It has its own screenshots, favicon and footer disclaimer, and PostHog behind its own consent banner (PostHog only; the root page's `cookie_consent` = granted also counts, see the comment at the top of the page).
 
 - **Releases** are not in this repo. They live in the public [`acs-soft/bulk-backup`](https://github.com/acs-soft/bulk-backup), because this repo's `releases/latest` is the reporter's update feed.
 - **Publishing a version:** `gh workflow run publish-backup-installer.yml -f tag=vX.Y.Z` (`.github/workflows/publish-backup-installer.yml`, dispatch only). It:
@@ -26,7 +26,7 @@ A second product's page lives in this repo: `tools/backup/index.html`, at <https
   3. for a non-prerelease, rewrites every `BulkBackup-Setup-X.Y.Z.exe` and every `data-bb="version"` element in `tools/backup/index.html`, commits to `main` and deploys.
 - **Links:** the page links the **versioned** `/dl/BulkBackup-Setup-X.Y.Z.exe`. There is no unversioned BulkBackup symlink, and nginx needs no BulkBackup rule.
 - **Root `index.html`:** never put a BulkBackup version string in it (only the footer link): the reporter's release `sed` and update-check fallback read every „Versiune X.Y.Z” there.
-- **Download counter:** BulkBackup downloads are not counted (`track-downloads.yml` matches `BulkReporter-Setup*.exe` only).
+- **Counters:** `track-downloads.yml` counts `/dl/BulkBackup-Setup*.exe` (GET, 200) into `metrics/backup-downloads.*`, and reads from PostHog the machines that sent `backup_installed` (the service's statistics, from 1.0.2) and those with a `backup_active` in the last 7 days into `metrics/backup-installs.*`. No page shows them.
 - **Screenshots** (`tools/backup/images/`): Stare, Setări and Istoric cropped to the runs table. They show no firm names or CIFs. Keep it that way.
 
 ## Screenshots
