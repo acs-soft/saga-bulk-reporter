@@ -7,7 +7,13 @@
         BulkBackup's page (acs-soft/saga-backup-app #5). The URL is baked into the app
         (Despre, the support details) and into the installer (Windows' Apps list).
 
-        No analytics and no cookies on this page, so it needs no consent banner.
+        Analytics: PostHog (EU Cloud), the same project and the same settings as the root
+        index.html (autocapture off, identified_only), loaded only after consent. Consent is
+        the root page's `cookie_consent` (granted there covers PostHog), or this page's own
+        `cookie_consent_posthog` from the banner below, which asks for PostHog alone. An
+        "Accept" here deliberately does not set `cookie_consent`: that one also loads the
+        Meta and TikTok pixels on the root page, which this banner does not mention.
+        Events: the pageview and `backup_download_click` {location, version}.
 
         ⚠️ The download link and the version are rewritten by
         .github/workflows/publish-backup-installer.yml: every
@@ -80,6 +86,26 @@
         a { color: var(--blue-500); }
         a:hover { color: var(--blue-700); }
         a:focus-visible, .btn-primary:focus-visible { outline: 2px solid var(--blue-500); outline-offset: 3px; }
+
+        /* Cookie consent banner: the root index.html's, asking for PostHog only. */
+        .cookie-banner {
+            position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000;
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+            gap: var(--gutter); padding: 20px var(--gutter);
+            background: var(--gray-800); color: var(--gray-100);
+            font-size: var(--text-sm); line-height: 1.5;
+        }
+        /* display:flex above would otherwise beat the [hidden] attribute. */
+        .cookie-banner[hidden] { display: none; }
+        .cookie-banner__text { max-width: 640px; margin: 0; color: var(--gray-100); }
+        .cookie-banner__text a { color: var(--white); text-decoration: underline; }
+        .cookie-banner__actions { display: flex; gap: 12px; flex-shrink: 0; }
+        .cookie-banner .btn-ghost {
+            background: transparent; color: var(--gray-300); border: 1px solid var(--gray-600);
+            padding: 10px 20px; border-radius: 4px; font: inherit; cursor: pointer;
+        }
+        .cookie-banner .btn-ghost:hover { color: var(--white); border-color: var(--gray-300); }
+        .cookie-banner .btn-primary { padding: 10px 20px; font-family: inherit; cursor: pointer; border: 0; }
 
         .label {
             font-size: var(--text-xs);
@@ -375,6 +401,60 @@
             <p>SAGA este marcă înregistrată a SAGA Software SRL. Denumirea este folosită aici exclusiv în scop descriptiv, pentru a indica programul cu care aplicația este compatibilă.</p>
         </div>
     </footer>
+
+    <div id="cookie-banner" class="cookie-banner" hidden>
+        <p class="cookie-banner__text">
+            Folosim un serviciu de analiză web (PostHog) pentru a înțelege cum este folosită
+            această pagină, de exemplu câte vizite ajung la descărcare. Detalii în
+            <a href="/confidentialitate.html">Politica de confidențialitate</a>.
+        </p>
+        <div class="cookie-banner__actions">
+            <button id="cookie-reject" class="btn-ghost" type="button">Refuz</button>
+            <button id="cookie-accept" class="btn-primary" type="button">Accept</button>
+        </div>
+    </div>
+    <script>
+        (function () {
+            // PostHog (EU Cloud), as on the root index.html: nothing contacts PostHog before consent.
+            function loadPostHog() {
+                if (window.posthogReady) return;
+                window.posthogReady = true;
+                !function (t, e) { var o, n, p, r; e.__SV || (window.posthog = e, e._i = [], e.init = function (i, s, a) { function g(t, e) { var o = e.split("."); 2 == o.length && (t = t[o[0]], e = o[1]), t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } } (p = t.createElement("script")).type = "text/javascript", p.crossOrigin = "anonymous", p.async = !0, p.src = s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js", (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(p, r); var u = e; for (void 0 !== a ? u = e[a] = [] : a = "posthog", u.people = u.people || [], u.toString = function (t) { var e = "posthog"; return "posthog" !== a && (e += "." + a), t || (e += " (stub)"), e }, u.people.toString = function () { return u.toString(1) + ".people (stub)" }, o = "init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId captureTraceFeedback captureTraceMetric".split(" "), n = 0; n < o.length; n++) g(u, o[n]); e._i.push([i, s, a]) }, e.__SV = 1) }(document, window.posthog || []);
+                posthog.init('phc_ytL4wrmhWpsw8PFUJCkbXNszZP7E25AFALqUSuA3TweB', {
+                    api_host: 'https://eu.i.posthog.com',
+                    person_profiles: 'identified_only',
+                    autocapture: false,
+                    capture_pageview: true,
+                    capture_pageleave: true
+                });
+            }
+
+            var site = localStorage.getItem('cookie_consent');          // the root page's banner
+            var here = localStorage.getItem('cookie_consent_posthog');  // this page's banner
+            var banner = document.getElementById('cookie-banner');
+            if (site === 'granted' || here === 'granted') loadPostHog();
+            else if (!site && !here) banner.hidden = false;
+            document.getElementById('cookie-accept').addEventListener('click', function () {
+                localStorage.setItem('cookie_consent_posthog', 'granted');
+                banner.hidden = true;
+                loadPostHog();
+            });
+            document.getElementById('cookie-reject').addEventListener('click', function () {
+                localStorage.setItem('cookie_consent_posthog', 'denied');
+                banner.hidden = true;
+            });
+
+            // Which download button: the header's, the hero's or the download section's.
+            var version = (document.querySelector('[data-bb="version"]') || {}).textContent || '';
+            document.querySelectorAll('a[href^="/dl/"]').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    if (!window.posthogReady) return;
+                    var where = link.closest('header') ? 'header' : link.closest('.hero') ? 'hero' : 'download';
+                    posthog.capture('backup_download_click', { location: where, version: version.trim() });
+                });
+            });
+        })();
+    </script>
 
 </body>
 </html>
