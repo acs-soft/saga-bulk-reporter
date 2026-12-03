@@ -4,6 +4,10 @@ name: Track downloads
 #   metrics/downloads.* — cumulative installer downloads: GitHub Releases, frozen
 #                         when the buttons moved to /dl/, plus our server's since
 #   metrics/usage.*     — cumulative `report_run` events from PostHog
+# and BulkBackup's (/tools/backup), which no page shows yet:
+#   metrics/backup-downloads.* — cumulative /dl/BulkBackup-Setup-*.exe downloads
+#   metrics/backup-installs.*  — machines that sent `backup_installed`, and those
+#                                that sent `backup_active` in the last 7 days
 # Both are kept as a CSV time series because neither source stores one for us:
 # the Releases API only exposes a running total, and PostHog's free-tier event
 # retention eventually ages out the raw events behind the count.
@@ -103,6 +107,82 @@ jobs:
 
           echo "Logged ${total} downloads for ${today}."
 
+      # BulkBackup's own step, so neither product's early exits skip the other.
+      # Same log, same rules as above (GET, 200, an installer name); no GitHub
+      # half: BulkBackup's page has always linked /dl/, and its 4 GitHub release
+      # downloads were ours.
+      - name: Append today's BulkBackup downloads to the CSV
+        env:
+          TARGET: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}
+          DL_LOG: /home/deployer/bulkreporter/dl-logs/downloads.log
+        run: |
+          if ! log=$(ssh -i ~/.ssh/deploy_key -o UserKnownHostsFile=~/.ssh/known_hosts \
+                -o BatchMode=yes -o ConnectTimeout=20 "$TARGET" "zcat -f ${DL_LOG}*"); then
+            echo "::warning::Could not read ${DL_LOG} on the server; keeping the previous BulkBackup count."
+            exit 0
+          fi
+          total=$(printf '%s\n' "$log" | awk '
+            $2 == "GET" && $4 == "200" && $3 ~ /^\/dl\/BulkBackup-Setup[-A-Za-z0-9.]*\.exe$/ { n++ }
+            END { print n + 0 }')
+
+          previous=$(jq -r '.total // 0' metrics/backup-downloads.json 2>/dev/null || echo 0)
+          if [ "$total" -lt "$previous" ]; then
+            echo "::warning::${total} BulkBackup downloads is below the published ${previous}; keeping ${previous}. Was the log truncated or rotated?"
+            exit 0
+          fi
+          today=$(date -u +%Y-%m-%d)
+          file=metrics/backup-downloads.csv
+          mkdir -p metrics
+          [ -f "$file" ] || echo "date,total_downloads" > "$file"
+          { grep -v "^${today}," "$file" || true; } > "$file.tmp"
+          mv "$file.tmp" "$file"
+          echo "${today},${total}" >> "$file"
+          printf '{"date":"%s","total":%s}\n' "$today" "$total" > metrics/backup-downloads.json
+          echo "Logged ${total} BulkBackup downloads for ${today}."
+
+      # The service's statistics (saga-backup-app N64, from 1.0.2). Same key and
+      # failure rules as the report count below: any failure keeps the last file.
+      - name: Append today's BulkBackup installs to the CSV
+        env:
+          POSTHOG_API_KEY: ${{ secrets.POSTHOG_API_KEY }}
+          POSTHOG_PROJECT_ID: ${{ secrets.POSTHOG_PROJECT_ID }}
+        run: |
+          if [ -z "$POSTHOG_API_KEY" ] || [ -z "$POSTHOG_PROJECT_ID" ]; then
+            echo "PostHog secrets not configured — skipping BulkBackup installs."
+            exit 0
+          fi
+          q="SELECT uniqIf(distinct_id, event = 'backup_installed'), uniqIf(distinct_id, event = 'backup_active' AND timestamp > now() - INTERVAL 7 DAY) FROM events WHERE event IN ('backup_installed', 'backup_active')"
+          body=$(jq -n --arg q "$q" '{query: {kind: "HogQLQuery", query: $q}}')
+          http=$(curl -sS -o resp.json -w '%{http_code}' \
+            -X POST "https://eu.posthog.com/api/projects/${POSTHOG_PROJECT_ID}/query/" \
+            -H "Authorization: Bearer ${POSTHOG_API_KEY}" \
+            -H 'Content-Type: application/json' \
+            -d "$body") || { echo "PostHog request failed — keeping previous BulkBackup installs."; exit 0; }
+          if [ "$http" != "200" ]; then
+            echo "PostHog query returned HTTP ${http} — keeping previous BulkBackup installs."
+            cat resp.json
+            exit 0
+          fi
+          installs=$(jq -r '.results[0][0] // empty' resp.json)
+          active=$(jq -r '.results[0][1] // empty' resp.json)
+          case "${installs}${active}" in
+            ''|*[!0-9]*)
+              echo "Unexpected PostHog response — keeping previous BulkBackup installs."
+              cat resp.json
+              exit 0
+              ;;
+          esac
+          today=$(date -u +%Y-%m-%d)
+          file=metrics/backup-installs.csv
+          mkdir -p metrics
+          [ -f "$file" ] || echo "date,installs,active_7d" > "$file"
+          { grep -v "^${today}," "$file" || true; } > "$file.tmp"
+          mv "$file.tmp" "$file"
+          echo "${today},${installs},${active}" >> "$file"
+          printf '{"date":"%s","installs":%s,"active_7d":%s}\n' "$today" "$installs" "$active" > metrics/backup-installs.json
+          rm -f resp.json
+          echo "Logged ${installs} BulkBackup installs (${active} active in 7 days) for ${today}."
+
       - name: Append today's report count to the CSV
         env:
           POSTHOG_API_KEY: ${{ secrets.POSTHOG_API_KEY }}
@@ -171,6 +251,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add metrics/downloads.csv metrics/downloads.json
           git add metrics/usage.csv metrics/usage.json 2>/dev/null || true
+          git add metrics/backup-downloads.csv metrics/backup-downloads.json 2>/dev/null || true
+          git add metrics/backup-installs.csv metrics/backup-installs.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No change to commit."
             echo "changed=false" >> "$GITHUB_OUTPUT"
