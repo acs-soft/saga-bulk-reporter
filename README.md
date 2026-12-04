@@ -27,6 +27,7 @@ A second product's page lives in this repo: `tools/backup/index.html`, at <https
 - **Links:** the page links the **versioned** `/dl/BulkBackup-Setup-X.Y.Z.exe`. There is no unversioned BulkBackup symlink, and nginx needs no BulkBackup rule.
 - **Root `index.html`:** never put a BulkBackup version string in it (only the footer link): the reporter's release `sed` and update-check fallback read every „Versiune X.Y.Z” there.
 - **Counters:** `track-downloads.yml` counts `/dl/BulkBackup-Setup*.exe` (GET, 200) into `metrics/backup-downloads.*`, and reads from PostHog the machines that sent `backup_installed` (the service's statistics, from 1.0.2) and those with a `backup_active` in the last 7 days into `metrics/backup-installs.*`. No page shows them.
+- **Terms:** `tools/backup/termeni.html`, at <https://bulkreporter.ro/tools/backup/termeni.html>, is BulkBackup's own Terms page, written by hand in the root `termeni.html`'s style. The root `termeni.html` is exported from the license-manager template and covers Bulk Reporter only: never edit it for BulkBackup. Bump the page's `terms-version` and its date whenever the text changes. What the app sends is in `confidentialitate.html`, section „Aplicația BulkBackup” (usage statistics, the update check, the licence request).
 - **Screenshots** (`tools/backup/images/`): Stare, Setări and Istoric cropped to the runs table. They show no firm names or CIFs. Keep it that way.
 
 ## Screenshots

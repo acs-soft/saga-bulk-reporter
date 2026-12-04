@@ -13,7 +13,7 @@
 </head>
 <body style="max-width:720px;margin:40px auto;padding:0 20px;font-family:-apple-system,'Segoe UI',sans-serif;line-height:1.6;color:#262626">
   <h1>Politica de confidențialitate</h1>
-  <p>Ultima actualizare: 3 decembrie 2026.</p>
+  <p>Ultima actualizare: 4 decembrie 2026.</p>
 
   <p><strong>Operator de date:</strong> ACS SOFT CONSULT SRL<br>
      CUI: 50227116<br>
@@ -72,8 +72,8 @@
      European, pe baza clauzelor contractuale standard ale Uniunii Europene.</p>
   <p>Pentru aplicația desktop: cererea de licență trimisă prin serverul nostru este
      găzduită în Uniunea Europeană (Hetzner Online, Zoho CPaaS). Zoho o poate accesa din India numai pentru asistență tehnică ocazională, pe baza
-     clauzelor contractuale standard ale Uniunii Europene. Verificarea actualizărilor ajunge la
-     GitHub, care vede adresa IP a calculatorului. Dacă folosiți butoanele „Gmail (web)”
+     clauzelor contractuale standard ale Uniunii Europene. Verificarea actualizărilor, la Bulk
+     Reporter și la BulkBackup, ajunge la GitHub, care vede adresa IP a calculatorului. Dacă folosiți butoanele „Gmail (web)”
      sau „Outlook.com (web)”, datele cererii ajung la Google, respectiv la Microsoft.
      Aceste trei companii prelucrează datele ca operatori, potrivit propriilor politici de
      confidențialitate, și pot transfera datele în afara Spațiului Economic European.</p>
@@ -220,11 +220,26 @@
      așteptau să fie transmise se șterg. Temeiul legal este interesul legitim (art. 6 alin. (1)
      lit. (f) GDPR) de a menține și îmbunătăți produsul.</p>
 
+  <p><strong>Verificarea actualizărilor.</strong> Începând cu versiunea 1.0.2, pictograma BulkBackup
+     de lângă ceas verifică dacă există o versiune nouă, la pornire și apoi o dată pe zi cât timp
+     rulează. Întreabă GitHub, serviciul pe care publicăm versiunile BulkBackup
+     (<code>https://api.github.com/repos/acs-soft/bulk-backup/releases/latest</code>), iar dacă de
+     acolo nu primește un răspuns valid, citește pagina BulkBackup de pe bulkreporter.ro
+     (<code>https://bulkreporter.ro/tools/backup</code>). Serviciul BulkBackup nu face această
+     verificare. Cererea nu folosește niciun cont și nu conține date despre dumneavoastră sau despre
+     firmele dumneavoastră; poartă doar numele și versiunea aplicației (în antetul User-Agent), iar
+     serverul care o primește vede, ca la orice conexiune la internet, adresa IP a calculatorului.
+     Verificarea nu are o setare proprie de oprire și nu se oprește odată cu statisticile de
+     utilizare. O versiune nouă nu se instalează automat: aplicația doar o anunță.</p>
+
   <p><strong>Cererea de licență.</strong> Ca la Bulk Reporter, cheia de licență se verifică pe
      calculatorul dumneavoastră, fără conexiune la internet. Cererea de licență conține
      denumirea firmei și CIF-ul completate de dumneavoastră, eventualele observații, numele și
      identificatorul calculatorului și versiunea aplicației. Ne ajunge numai pe calea aleasă de
      dumneavoastră: prin programul de e-mail al calculatorului sau prin textul copiat.</p>
+
+  <p>Utilizarea aplicației este guvernată de
+     <a href="/tools/backup/termeni.html">Termenii și condițiile BulkBackup</a>.</p>
 
   <h2>Anunțuri despre versiuni noi</h2>
   <p>Dacă aveți sau ați avut o licență Bulk Reporter, vă putem trimite, pe adresa de email
