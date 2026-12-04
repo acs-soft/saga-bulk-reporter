@@ -1244,6 +1244,16 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
             }
         }
 
+        /* The header holds four links since "Backup" (/tools/backup) joined it. Between the
+           mobile menu (640px) and 780px they no longer fit beside the logo, so the gaps
+           shrink and the "ACS Soft" label steps aside, keeping the header on one line. */
+        @media (min-width: 641px) and (max-width: 780px) {
+            .header__nav { gap: 20px; }
+            .header__company { display: none; }
+        }
+
+        .header__link { white-space: nowrap; }
+
         /* Mobile */
         @media (max-width: 640px) {
             :root {
@@ -1871,6 +1881,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
                 <a href="#cum-functioneaza" class="header__link">Cum funcționează</a>
                 <a href="#rapoarte" class="header__link">Rapoarte</a>
                 <a href="#preturi" class="header__link">Prețuri</a>
+                <a href="/tools/backup" class="header__link">Backup</a>
                 <a href="/dl/BulkReporter-Setup.exe" download="BulkReporter-Setup-1.38.0.exe" class="header__cta">Descarcă</a>
             </nav>
             <button class="header__toggle" aria-label="Meniu" onclick="document.getElementById('mainNav').classList.toggle('header__nav--mobile-open')">
