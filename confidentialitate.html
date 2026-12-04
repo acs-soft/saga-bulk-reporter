@@ -196,8 +196,9 @@
 
   <p><strong>Statistici de utilizare.</strong> Începând cu versiunea 1.0.2, serviciul BulkBackup
      ne transmite, prin același serviciu de analiză, <strong>PostHog</strong> (PostHog EU Cloud,
-     cu datele stocate în UE), că a fost instalat sau actualizat și, cel mult o dată pe zi, că
-     rulează. Aceste mesaje conțin versiunea aplicației și a sistemului de operare, starea
+     cu datele stocate în UE), că a fost instalat sau actualizat (la o actualizare, și versiunea
+     anterioară) și, cel mult o dată pe zi, că rulează. Primele mesaje pleacă la aproximativ un
+     minut după pornirea serviciului. Aceste mesaje conțin versiunea aplicației și a sistemului de operare, starea
      licenței (și zilele rămase din perioada de probă), felul programării copierilor, dacă
      folderul copiilor este pe o partajare de rețea, câte firme sunt excluse de la copiere și,
      despre ultima copiere, rezultatul, câte firme s-au copiat și câte nu, de câte zile a avut
@@ -222,7 +223,8 @@
 
   <p><strong>Verificarea actualizărilor.</strong> Începând cu versiunea 1.0.2, pictograma BulkBackup
      de lângă ceas verifică dacă există o versiune nouă, la pornire și apoi o dată pe zi cât timp
-     rulează. Întreabă GitHub, serviciul pe care publicăm versiunile BulkBackup
+     rulează; după o verificare nereușită, reîncearcă peste o oră. Verificarea o face pictograma
+     fiecărui utilizator conectat la calculator. Întreabă GitHub, serviciul pe care publicăm versiunile BulkBackup
      (<code>https://api.github.com/repos/acs-soft/bulk-backup/releases/latest</code>), iar dacă de
      acolo nu primește un răspuns valid, citește pagina BulkBackup de pe bulkreporter.ro
      (<code>https://bulkreporter.ro/tools/backup</code>). Serviciul BulkBackup nu face această
@@ -232,11 +234,35 @@
      Verificarea nu are o setare proprie de oprire și nu se oprește odată cu statisticile de
      utilizare. O versiune nouă nu se instalează automat: aplicația doar o anunță.</p>
 
+  <p><strong>Acceptarea termenilor.</strong> Începând cu versiunea 1.0.2, programul de instalare
+     BulkBackup înregistrează fiecare acceptare a termenilor pe calculator, în fișierul
+     <code>%PROGRAMDATA%\BulkBackup\terms-acceptance.log</code>: data și ora, versiunea termenilor,
+     modul acceptării (în fereastra programului de instalare sau prin parametrul de instalare
+     silențioasă), contul Windows care a instalat (domeniul și numele utilizatorului) și versiunea
+     programului de instalare. Fișierul rămâne pe calculator și după dezinstalare și nu ne este
+     transmis; ne ajunge doar ultima acceptare, prin cererea de licență, descrisă mai jos.</p>
+
   <p><strong>Cererea de licență.</strong> Ca la Bulk Reporter, cheia de licență se verifică pe
      calculatorul dumneavoastră, fără conexiune la internet. Cererea de licență conține
      denumirea firmei și CIF-ul completate de dumneavoastră, eventualele observații, numele și
-     identificatorul calculatorului și versiunea aplicației. Ne ajunge numai pe calea aleasă de
-     dumneavoastră: prin programul de e-mail al calculatorului sau prin textul copiat.</p>
+     identificatorul calculatorului, versiunea aplicației și ultima acceptare a termenilor
+     înregistrată la instalare: versiunea termenilor, data și ora acceptării, contul Windows care
+     i-a acceptat și modul acceptării (sau faptul că nu există o acceptare înregistrată). Ne ajunge
+     numai pe calea aleasă de dumneavoastră: prin programul de e-mail al calculatorului sau prin
+     textul copiat. Folosim aceste date pentru a vă trimite proforma și cheia de licență și pentru a
+     putea dovedi acceptarea termenilor. Temeiul legal este încheierea contractului, la cererea
+     dumneavoastră (art. 6 alin. (1) lit. (b) GDPR), și interesul nostru legitim de a dovedi
+     acceptarea termenilor (art. 6 alin. (1) lit. (f) GDPR). Dacă cererea nu este urmată de un
+     contract, o ștergem în cel mult 12 luni.</p>
+
+  <p><strong>Jurnalele.</strong> Jurnalele de funcționare BulkBackup se scriu numai pe calculatorul
+     dumneavoastră și pot conține denumiri de firme, căi de foldere și nume de conturi Windows.
+     Jurnalul serviciului (<code>%PROGRAMDATA%\BulkBackup\logs</code>) păstrează ultimele 30 de zile;
+     jurnalul ferestrei BulkBackup, în profilul fiecărui utilizator, și jurnalul programului de
+     instalare nu se șterg automat după vechime. Toate rămân pe calculator și după dezinstalare.
+     Nu ne sunt transmise automat; ne ajung numai dacă alegeți dumneavoastră să ni le trimiteți
+     pentru depanare, caz în care le prelucrăm ca persoană împuternicită, potrivit secțiunii 12 din
+     termenii BulkBackup.</p>
 
   <p>Utilizarea aplicației este guvernată de
      <a href="/tools/backup/termeni.html">Termenii și condițiile BulkBackup</a>.</p>

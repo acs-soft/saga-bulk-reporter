@@ -236,7 +236,7 @@
                     <p class="hero__description">
                         BulkBackup rulează ca serviciu Windows pe calculatorul cu bazele de date Saga. La ora aleasă
                         copiază fiecare firmă și baza principală Saga, verifică copiile și le păstrează după regula
-                        aleasă. Nu trebuie să vă mai amintiți de <em>Salvare</em>.
+                        aleasă. Implicit, copiile se fac în fiecare sâmbătă la 02:00; programarea o alegeți dumneavoastră.
                     </p>
                     <div class="hero__actions">
                         <a href="/dl/BulkBackup-Setup-1.0.1.exe" download="BulkBackup-Setup-1.0.1.exe" class="btn-primary">
@@ -256,8 +256,8 @@
             <div class="container">
                 <div class="section__head">
                     <div class="label">Ce face</div>
-                    <h2 style="margin-top: 12px;">O copie la zi, fără să vă gândiți la ea</h2>
-                    <p>Instalați o dată, pe calculatorul cu bazele de date. De acolo, BulkBackup lucrează automat și vă spune doar când ceva nu e în regulă.</p>
+                    <h2 style="margin-top: 12px;">Copii făcute automat, după programarea aleasă</h2>
+                    <p>Instalați o dată, pe calculatorul cu bazele de date. De acolo, BulkBackup face copiile automat și vă arată starea lor. Verificarea periodică a copiilor și o copie păstrată în afara calculatorului rămân în grija dumneavoastră.</p>
                 </div>
                 <div class="features">
                     <div class="feature">
@@ -273,20 +273,20 @@
                         <p>Copia se face prin serverul Firebird al Saga, deci nu trebuie să închideți Saga: puteți lucra în timpul copierii.</p>
                     </div>
                     <div class="feature">
-                        <h3>Copii verificate</h3>
-                        <p>După fiecare copiere programată, copiile noi sunt restaurate de probă într-o bază temporară și verificate. Știți dinainte că o copie se poate restaura.</p>
+                        <h3>Restaurări de probă</h3>
+                        <p>După copierile programate, copiile noi sunt restaurate de probă, pe rând, într-o bază temporară, în timpul alocat (implicit 15 minute); celelalte, în rundele următoare. O restaurare de probă reușită arată că o copie se putea restaura în acel moment.</p>
                     </div>
                     <div class="feature">
                         <h3>Păstrate după o regulă</h3>
-                        <p>Implicit, ultimele 7 copii ale fiecărei firme, cel mult 30 de zile. O copie veche se șterge doar după ce una mai nouă a fost verificată. Copiile sunt comprimate.</p>
+                        <p>Implicit, ultimele 7 copii ale fiecărei firme, cel mult 30 de zile (<em>Setări → General</em>). Copiile vechi ale unei firme se șterg doar după ce o copie mai nouă a acelei firme s-a făcut cu succes, iar cea mai nouă nu se șterge niciodată. Copiile sunt comprimate.</p>
                     </div>
                     <div class="feature">
                         <h3>Restaurare din aplicație</h3>
-                        <p>Pas cu pas, în <em>Restaurare</em>: verificați doar copia, restaurați-o într-un folder sau înlocuiți baza de date a unei firme, cu confirmare înainte.</p>
+                        <p>Pas cu pas, în <em>Restaurare</em>: verificați doar copia, restaurați-o într-un folder sau înlocuiți baza de date a unei firme, cu confirmare înainte. Înlocuirea cere programul Saga închis pe toate stațiile.</p>
                     </div>
                     <div class="feature">
-                        <h3>Vă anunță când e o problemă</h3>
-                        <p>O notificare la o copiere care nu a reușit sau când nu s-a mai făcut o copie de prea mult timp. Pictograma de lângă ceas arată starea dintr-o privire.</p>
+                        <h3>Notificări la probleme</h3>
+                        <p>O notificare la o copiere care nu a reușit sau când nu s-a mai făcut o copie de prea mult timp, pentru utilizatorii conectați la calculatorul cu BulkBackup. Pe un server la care nu se conectează nimeni, notificările nu le vede nimeni: verificați starea din când în când. Pictograma de lângă ceas arată starea dintr-o privire.</p>
                     </div>
                     <div class="feature">
                         <h3>Unde vreți</h3>
@@ -360,18 +360,18 @@
                     <ul class="download__facts">
                         <li><span class="k">Fișier</span>BulkBackup-Setup-1.0.1.exe</li>
                         <li><span class="k">Semnătură</span>Programul de instalare este semnat digital de ACS SOFT CONSULT SRL.</li>
-                        <li><span class="k">Termeni</span>Instalarea și utilizarea sunt guvernate de <a href="/tools/backup/termeni.html">Termenii și condițiile BulkBackup</a>.</li>
+                        <li><span class="k">Termeni</span>Instalarea și utilizarea sunt guvernate de <a href="/tools/backup/termeni.html">Termenii și condițiile BulkBackup</a>. Aplicația este pusă la dispoziție „ca atare”, fără garanții; verificarea copiilor și păstrarea unor copii independente vă revin (secțiunile 6–8).</li>
                     </ul>
                 </div>
                 <div>
                     <h3 style="margin-bottom: 20px;">Instalare</h3>
                     <ol class="steps">
-                        <li>Rulați programul de instalare pe calculatorul cu bazele de date Saga, dintr-un cont de administrator.</li>
+                        <li>Rulați programul de instalare pe calculatorul cu bazele de date Saga, dintr-un cont de administrator, și acceptați <a href="/tools/backup/termeni.html">termenii</a>, inclusiv, separat, secțiunile 6, 7, 8 și 13.</li>
                         <li>Alegeți folderul în care se salvează copiile. Îl puteți schimba oricând din <em>Setări</em>.</li>
                         <li>La final, BulkBackup poate face pe loc prima copiere. Apoi copiile se fac automat, implicit în fiecare sâmbătă la 02:00.</li>
                         <li>Fereastra se deschide din pictograma de lângă ceas sau din <em>Start → BulkBackup</em>.</li>
                     </ol>
-                    <p class="note">O versiune nouă se instalează peste cea existentă și păstrează setările, licența și istoricul copiilor.</p>
+                    <p class="note">O versiune nouă se instalează peste cea existentă și păstrează setările, licența și istoricul copiilor. La fiecare instalare, termenii se afișează din nou.</p>
                 </div>
             </div>
         </section>
