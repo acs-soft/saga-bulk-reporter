@@ -12,12 +12,14 @@
     Saga databases on a schedule, and adds the data-loss sections (7 and 8).
 
     The URL is fixed: https://bulkreporter.ro/tools/backup/termeni.html (the BulkBackup page, its
-    footer and the privacy policy link it; the app and the installer do not link it yet). Bump
-    terms-version and the date in the lead line whenever the text changes.
+    footer, the privacy policy and the installer's Terms page link it). Bump terms-version and the
+    date in the lead line whenever the text changes, together with saga-backup-app's
+    installer/terms.txt and MyTermsVersion in installer/setup.iss (a test there checks the dates).
 
-    Sections 6, 8 and 13 are art. 1203 clauses: they bind only after an express, written acceptance,
-    and BulkBackup's installer records none yet (plan N30, owner's decision on saga-backup-app#6).
-    Until it does, no other section may say they apply regardless of that acceptance.
+    Sections 6, 8 and 13 are art. 1203 clauses: they bind only after an express, written acceptance.
+    From 1.0.2 the installer's Terms page (plan N69) asks for it: its summary names these sections
+    and the operator must choose „Accept termenii și condițiile” to continue. Whether that single
+    choice is the separate acceptance art. 1203 asks for is a question for the legal review.
 
     The disclaimer at the bottom is BulkBackup's ProductDisclaimer, as in tools/backup/index.html.
   -->
@@ -83,7 +85,8 @@ acceptați, nu instalați și nu utilizați Aplicația.</p>
 <p>Secțiunile <strong>6</strong> (garanție), <strong>8</strong> (limitarea răspunderii) și
 <strong>13</strong> (legea aplicabilă) sunt clauze neuzuale în sensul
 <strong>art. 1203 Cod civil</strong> și se aplică numai dacă le acceptați în mod expres și în
-scris, separat de acceptarea prezentelor condiții.</p>
+scris. Le acceptați expres la instalare, pe pagina „Termeni și condiții” a programului de
+instalare, care le numește, sau printr-un contract semnat cu furnizorul.</p>
 
 <p class="small">Furnizorul poate modifica acești termeni pentru versiuni viitoare. Termenii
 acceptați la momentul instalării rămân aplicabili utilizării în curs.</p>
