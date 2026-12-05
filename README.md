@@ -17,7 +17,7 @@ The report count is exact ("38 de rapoarte" in the hero and both meta descriptio
 
 ## BulkBackup (`/tools/backup`)
 
-A second product's page lives in this repo: `tools/backup/index.html`, at <https://bulkreporter.ro/tools/backup> (BulkBackup, from the private `acs-soft/saga-backup-app`). It has its own screenshots, favicon and footer disclaimer, and PostHog behind its own consent banner (PostHog only; the root page's `cookie_consent` = granted also counts, see the comment at the top of the page).
+A second product's page lives in this repo: `tools/backup/index.html`, at <https://bulkreporter.ro/tools/backup/> (BulkBackup, from the private `acs-soft/saga-backup-app`). Link it with the trailing slash: without it nginx answers a 301 to a plain-http URL, which then redirects back to https. It has its own screenshots, favicon and footer disclaimer, and PostHog behind its own consent banner (PostHog only; the root page's `cookie_consent` = granted also counts, see the comment at the top of the page).
 
 - **Releases** are not in this repo. They live in the public [`acs-soft/bulk-backup`](https://github.com/acs-soft/bulk-backup), because this repo's `releases/latest` is the reporter's update feed.
 - **Publishing a version:** `gh workflow run publish-backup-installer.yml -f tag=vX.Y.Z` (`.github/workflows/publish-backup-installer.yml`, dispatch only). It:
