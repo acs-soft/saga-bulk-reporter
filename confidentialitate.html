@@ -224,7 +224,13 @@
      schimbă dintr-un cont de administrator Windows). La o instalare silențioasă, parametrul
      <code>/TELEMETRY=1</code> le pornește, iar <code>/TELEMETRY=0</code> le oprește; fără acest
      parametru, ele rămân oprite la o instalare nouă, iar la o actualizare se păstrează alegerea
-     anterioară. Dacă sunt oprite, serviciul nu mai
+     anterioară. Folosind parametrul <code>/TELEMETRY=1</code>, administratorul care instalează
+     își dă acordul în numele firmei. Alegerea făcută la instalare se înregistrează pe calculator,
+     în fișierul <code>%PROGRAMDATA%\BulkBackup\telemetry-consent.log</code>: data și ora, acordul
+     dat sau refuzat, modul alegerii (în fereastra programului de instalare sau la instalarea
+     silențioasă), contul Windows care a instalat (domeniul și numele utilizatorului) și versiunea
+     programului de instalare. Fișierul rămâne pe calculator și după dezinstalare și nu ne este
+     transmis. Dacă sunt oprite, serviciul nu mai
      înregistrează și nu mai transmite nimic, iar mesajele care așteptau să fie transmise se
      șterg. Aplicația funcționează identic, cu sau fără acord. Temeiul legal este
      <strong>consimțământul dumneavoastră</strong> (art. 6 alin. (1) lit. (a) GDPR și art. 4

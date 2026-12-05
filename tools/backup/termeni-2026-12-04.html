@@ -7,7 +7,7 @@
     FROZEN COPY: the version of 2026-12-04, kept forever at this URL (the installer of 1.0.2 links it).
     Never edit it after publishing; change tools/backup/termeni.html and add a new termeni-<date>.html.
 
-    DRAFT for the owner's legal review (acs-soft/saga-backup-app#6). Not reviewed by a lawyer yet.
+    Reflects the owner's decisions of 2026-12-05, taken after a legal review (acs-soft/saga-backup-app#6).
 
     BulkBackup's own Terms. They are NOT generated: the root termeni.html is exported from the
     license-manager template and covers Bulk Reporter only, so it must not be edited for BulkBackup.
@@ -25,8 +25,10 @@
     separate acceptance. The installer asks for it with the checkbox
     „Accept expres secțiunile 6, 7, 8 și 13 (art. 1203 Cod civil)” (MyClausesCaption in
     saga-backup-app's installer/setup.iss) or, in a silent install, /ACCEPTTERMS=<terms version>.
-    From 1.0.2, saga-backup-app's installer/terms.txt must carry the text of sections 6, 7, 8 and 13
-    verbatim (the installer's Terms page shows it): change them there too.
+    From 1.0.2, saga-backup-app's installer/terms.txt must carry the preamble sentence about
+    professionals („Aplicația este destinată exclusiv profesioniștilor…”) and the text of sections 6,
+    7, 8 and 13 verbatim (the installer's Terms page shows it; a test there compares them): change
+    them there too.
 
     Versioning: every published version stays forever at termeni-YYYY-MM-DD.html (a frozen copy,
     its canonical pointing to itself, a note linking the current version); termeni.html is always the
@@ -152,7 +154,9 @@ Folosind acest parametru, administratorul care instalează declară că a citit 
 îi acceptă în numele Clientului, inclusiv, în mod expres, secțiunile 6, 7, 8 și 13. Statisticile de
 utilizare (secțiunea 5) sunt opționale: parametrul <code class="nw">/TELEMETRY=1</code> le pornește,
 iar <code class="nw">/TELEMETRY=0</code> le oprește; fără acest parametru, ele rămân oprite la o
-instalare nouă, iar la o actualizare se păstrează alegerea anterioară.</p>
+instalare nouă, iar la o actualizare se păstrează alegerea anterioară. Folosind parametrul
+<code class="nw">/TELEMETRY=1</code>, administratorul care instalează își dă acordul pentru
+statistici în numele Clientului.</p>
 
 <p><strong>Persoana care instalează Aplicația declară că este împuternicită să accepte acești
 termeni în numele Clientului.</strong></p>
@@ -188,7 +192,7 @@ pentru copierea, verificarea și restaurarea bazelor de date Saga, fără limit�
 gratuită se încheie la instalare, prin acceptarea acestor termeni; perioada de probă durează 30 de
 zile (secțiunea 2). Contractul de licență cu plată se încheie la emiterea Cheii de Licență, pe care
 Furnizorul o emite în cel mult 5 zile lucrătoare de la încasarea plății proformei; dacă nu o emite
-în acest termen, din motive care nu vă sunt imputabile, vă restituie plata. Licența durează de la
+în acest termen, vă restituie plata. Licența durează de la
 emiterea Cheii de Licență până la data de expirare înscrisă în ea și afișată în Aplicație, potrivit
 duratei din proformă; prețul și durata din proformă fac parte din contract.</p>
 <p><strong>Declarația pentru licența cu plată.</strong> Pentru licența cu plată, cererea de Cheie
@@ -320,6 +324,11 @@ oprite la o instalare nouă, iar la o actualizare se păstrează alegerea anteri
 acordul oricând, din Setări. Dacă sunt oprite, serviciul nu mai înregistrează și nu mai transmite
 nimic, iar mesajele care așteptau să fie transmise se șterg. Aplicația funcționează identic, cu sau
 fără acord, iar licența nu depinde de el.</p>
+<p>Alegerea făcută la instalare se înregistrează pe calculator, în fișierul
+<code>%PROGRAMDATA%\BulkBackup\telemetry-consent.log</code>: data și ora, acordul dat sau refuzat,
+modul alegerii (în fereastra programului de instalare sau la instalarea silențioasă), contul Windows
+care a instalat și versiunea programului de instalare. Fișierul rămâne pe calculator și după
+dezinstalare și nu ne este transmis.</p>
 <p><strong>Verificarea actualizărilor.</strong> Pictograma BulkBackup de lângă ceas verifică dacă
 există o versiune nouă, la pornire și apoi o dată pe zi; după o verificare nereușită, reîncearcă
 peste o oră. Verificarea o face pictograma fiecărui utilizator conectat la calculator. Ea întreabă
@@ -420,8 +429,8 @@ dumneavoastră, în folderul copiilor. Vă rămâne, gratuit, un drept de utiliz
 restaurarea acestor copii din Aplicație, într-un folder sau în locul bazei de date în uz. Acestei
 utilizări i se aplică în continuare prezentele condiții, inclusiv secțiunile 6, 7 și 8.</p>
 <p>Puteți dezinstala Aplicația oricând. Dezinstalarea oprește copierile, dar nu șterge copiile
-făcute până atunci. Setările, licența, istoricul copiilor, jurnalele și evidența acceptării
-termenilor rămân pe calculator, în <code>%PROGRAMDATA%\BulkBackup</code>, pentru o eventuală
+făcute până atunci. Setările, licența, istoricul copiilor, jurnalele, evidența acceptării
+termenilor și evidența acordului pentru statistici rămân pe calculator, în <code>%PROGRAMDATA%\BulkBackup</code>, pentru o eventuală
 reinstalare; ștergerea lor vă revine.</p>
 
 <h2>11. Proprietate intelectuală</h2>
@@ -511,7 +520,9 @@ materiale, prezenta secțiune ține loc de contract de prelucrare (art. 28 alin.
     poate fi mai scurt, iar limita anuală nu se aplică.</li>
 </ul>
 <p>Regulile de mai sus se aplică și datelor pe care le vedem în timpul unei sesiuni de asistență la
-distanță oferite la cererea Clientului.</p>
+distanță oferite la cererea Clientului. Programul de asistență la distanță este ales de
+dumneavoastră și pornit pe calculatorul dumneavoastră; furnizorul lui acționează pentru
+dumneavoastră și nu este persoană împuternicită a Furnizorului.</p>
 <p>Vă recomandăm să ne trimiteți, ori de câte ori este posibil, materiale anonimizate sau baze de
 date de test și să nu ne trimiteți pe e-mail baze de date cu date salariale sau coduri numerice
 personale decât dacă este strict necesar.</p>
