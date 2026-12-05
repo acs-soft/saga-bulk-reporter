@@ -13,7 +13,7 @@
 </head>
 <body style="max-width:720px;margin:40px auto;padding:0 20px;font-family:-apple-system,'Segoe UI',sans-serif;line-height:1.6;color:#262626">
   <h1>Politica de confidențialitate</h1>
-  <p>Ultima actualizare: 3 decembrie 2026.</p>
+  <p>Ultima actualizare: 4 decembrie 2026.</p>
 
   <p><strong>Operator de date:</strong> ACS SOFT CONSULT SRL<br>
      CUI: 50227116<br>
@@ -72,8 +72,8 @@
      European, pe baza clauzelor contractuale standard ale Uniunii Europene.</p>
   <p>Pentru aplicația desktop: cererea de licență trimisă prin serverul nostru este
      găzduită în Uniunea Europeană (Hetzner Online, Zoho CPaaS). Zoho o poate accesa din India numai pentru asistență tehnică ocazională, pe baza
-     clauzelor contractuale standard ale Uniunii Europene. Verificarea actualizărilor ajunge la
-     GitHub, care vede adresa IP a calculatorului. Dacă folosiți butoanele „Gmail (web)”
+     clauzelor contractuale standard ale Uniunii Europene. Verificarea actualizărilor, la Bulk
+     Reporter și la BulkBackup, ajunge la GitHub, care vede adresa IP a calculatorului. Dacă folosiți butoanele „Gmail (web)”
      sau „Outlook.com (web)”, datele cererii ajung la Google, respectiv la Microsoft.
      Aceste trei companii prelucrează datele ca operatori, potrivit propriilor politici de
      confidențialitate, și pot transfera datele în afara Spațiului Economic European.</p>
@@ -194,10 +194,11 @@
      sincronizat în cloud), și <strong>nu ne transmite niciodată bazele de date, copiile sau
      datele contabile</strong> ale firmelor dumneavoastră.</p>
 
-  <p><strong>Statistici de utilizare.</strong> Începând cu versiunea 1.0.2, serviciul BulkBackup
-     ne transmite, prin același serviciu de analiză, <strong>PostHog</strong> (PostHog EU Cloud,
-     cu datele stocate în UE), că a fost instalat sau actualizat și, cel mult o dată pe zi, că
-     rulează. Aceste mesaje conțin versiunea aplicației și a sistemului de operare, starea
+  <p><strong>Statistici de utilizare.</strong> Începând cu versiunea 1.0.2, numai dacă vă dați
+     acordul, serviciul BulkBackup ne transmite, prin același serviciu de analiză, <strong>PostHog</strong> (PostHog EU Cloud,
+     cu datele stocate în UE), că a fost instalat sau actualizat (la o actualizare, și versiunea
+     anterioară; la prima transmitere, și dacă existau deja copieri în istoric) și, cel mult o dată pe zi, că rulează. Primele mesaje pleacă la aproximativ un
+     minut după pornirea serviciului. Aceste mesaje conțin versiunea aplicației și a sistemului de operare, starea
      licenței (și zilele rămase din perioada de probă), felul programării copierilor, dacă
      folderul copiilor este pe o partajare de rețea, câte firme sunt excluse de la copiere și,
      despre ultima copiere, rezultatul, câte firme s-au copiat și câte nu, de câte zile a avut
@@ -205,26 +206,93 @@
      <strong>nu conțin niciodată</strong> denumiri de firme, coduri de identificare fiscală,
      căi de foldere, nume de calculatoare sau de utilizatori ori date din bazele Saga.</p>
 
-  <p>Mesajele sunt asociate aceluiași <strong>identificator al calculatorului</strong> descris mai
-     sus la aplicația desktop Bulk Reporter: este derivat din configurația calculatorului și
-     folosit și la emiterea licenței, deci este un identificator <strong>pseudonim, nu
-     anonim</strong>. Dacă pe același calculator folosiți și Bulk Reporter, datele celor două
-     aplicații pot fi asociate între ele. Adresa IP nu este stocată și nu se deduce din ea
-     nicio localizare. Păstrarea datelor și drepturile dumneavoastră sunt cele de la Bulk
-     Reporter.</p>
+  <p>Mesajele sunt asociate cu un <strong>identificator pseudonim al calculatorului, propriu
+     aplicației BulkBackup</strong>, derivat din identificatorul calculatorului din cererea de
+     licență, astfel încât nu se asociază automat cu datele aplicației Bulk Reporter. Fiind un
+     identificator <strong>pseudonim, nu anonim</strong>, îl putem asocia cu licența
+     dumneavoastră, numai pentru asistență tehnică; tratăm, prin urmare, aceste date ca date cu
+     caracter personal, iar drepturile descrise mai jos se aplică și asupra lor. Adresa IP nu
+     este stocată și nu se deduce din ea nicio localizare. Datele statisticilor de utilizare
+     BulkBackup se păstrează <strong>cel mult 12 luni de la primire, după care se șterg
+     automat</strong>; pentru BulkBackup, acest termen înlocuiește regula de păstrare descrisă
+     mai sus la Bulk Reporter.</p>
 
-  <p>Statisticile sunt pornite implicit, iar programul de instalare le anunță pe ultima sa
-     pagină. Se pot <strong>opri oricând</strong> din fereastra BulkBackup → Setări → Avansat →
-     Statistici de utilizare (setările se schimbă dintr-un cont de administrator Windows).
-     Oprite, serviciul nu mai înregistrează și nu mai transmite nimic, iar mesajele care
-     așteptau să fie transmise se șterg. Temeiul legal este interesul legitim (art. 6 alin. (1)
-     lit. (f) GDPR) de a menține și îmbunătăți produsul.</p>
+  <p>Statisticile sunt <strong>oprite implicit</strong> și se transmit numai cu acordul
+     dumneavoastră, dat la instalare, prin bifarea căsuței „Sunt de acord ca BulkBackup să
+     trimită statistici de utilizare”, care la o instalare nouă nu este bifată în prealabil, sau
+     ulterior, din fereastra BulkBackup → Setări → Avansat → Statistici de utilizare (setările se
+     schimbă dintr-un cont de administrator Windows). La o instalare silențioasă, parametrul
+     <code>/TELEMETRY=1</code> le pornește, iar <code>/TELEMETRY=0</code> le oprește; fără acest
+     parametru, ele rămân oprite la o instalare nouă, iar la o actualizare se păstrează alegerea
+     anterioară. Folosind parametrul <code>/TELEMETRY=1</code>, administratorul care instalează
+     își dă acordul în numele firmei. Alegerea făcută la instalare se înregistrează pe calculator,
+     în fișierul <code>%PROGRAMDATA%\BulkBackup\telemetry-consent.log</code>: data și ora, acordul
+     dat sau refuzat, modul alegerii (în fereastra programului de instalare sau la instalarea
+     silențioasă), contul Windows care a instalat (domeniul și numele utilizatorului) și versiunea
+     programului de instalare. Fișierul rămâne pe calculator și după dezinstalare și nu ne este
+     transmis. Dacă sunt oprite, serviciul nu mai
+     înregistrează și nu mai transmite nimic, iar mesajele care așteptau să fie transmise se
+     șterg. Aplicația funcționează identic, cu sau fără acord. Temeiul legal este
+     <strong>consimțământul dumneavoastră</strong> (art. 6 alin. (1) lit. (a) GDPR și art. 4
+     alin. (5) din Legea nr. 506/2004), pe care îl puteți retrage oricând din Setări, fără a
+     afecta legalitatea transmiterilor anterioare.</p>
+
+  <p><strong>Verificarea actualizărilor.</strong> Începând cu versiunea 1.0.2, pictograma BulkBackup
+     de lângă ceas verifică dacă există o versiune nouă, la pornire și apoi o dată pe zi cât timp
+     rulează; după o verificare nereușită, reîncearcă peste o oră. Verificarea o face pictograma
+     fiecărui utilizator conectat la calculator. Întreabă GitHub, serviciul pe care publicăm versiunile BulkBackup
+     (<code>https://api.github.com/repos/acs-soft/bulk-backup/releases/latest</code>), iar dacă de
+     acolo nu primește un răspuns valid, citește pagina BulkBackup de pe bulkreporter.ro
+     (<code>https://bulkreporter.ro/tools/backup</code>). Serviciul BulkBackup nu face această
+     verificare. Cererea nu folosește niciun cont și nu conține date despre dumneavoastră sau despre
+     firmele dumneavoastră; poartă doar numele aplicației (în antetul User-Agent), iar
+     serverul care o primește vede, ca la orice conexiune la internet, adresa IP a calculatorului.
+     Verificarea nu are o setare proprie de oprire și nu se oprește odată cu statisticile de
+     utilizare. O versiune nouă nu se instalează automat: aplicația doar o anunță.</p>
+
+  <p><strong>Acceptarea termenilor.</strong> Începând cu versiunea 1.0.2, programul de instalare
+     BulkBackup înregistrează fiecare acceptare a termenilor pe calculator, în fișierul
+     <code>%PROGRAMDATA%\BulkBackup\terms-acceptance.log</code>: data și ora, versiunea termenilor,
+     modul acceptării (în fereastra programului de instalare sau prin parametrul de instalare
+     silențioasă), contul Windows care a instalat (domeniul și numele utilizatorului) și versiunea
+     programului de instalare. Fișierul rămâne pe calculator și după dezinstalare și nu ne este
+     transmis; ne ajunge doar ultima acceptare, prin cererea de licență, descrisă mai jos.</p>
 
   <p><strong>Cererea de licență.</strong> Ca la Bulk Reporter, cheia de licență se verifică pe
      calculatorul dumneavoastră, fără conexiune la internet. Cererea de licență conține
-     denumirea firmei și CIF-ul completate de dumneavoastră, eventualele observații, numele și
-     identificatorul calculatorului și versiunea aplicației. Ne ajunge numai pe calea aleasă de
-     dumneavoastră: prin programul de e-mail al calculatorului sau prin textul copiat.</p>
+     denumirea firmei și CIF-ul completate de dumneavoastră, numele și funcția persoanei care o
+     trimite, împreună cu declarația acesteia că poate reprezenta firma și că acceptă, în numele
+     ei, termenii BulkBackup, eventualele observații, numele și
+     identificatorul calculatorului, versiunea aplicației și ultima acceptare a termenilor
+     înregistrată la instalare: versiunea termenilor, data și ora acceptării, contul Windows care
+     i-a acceptat și modul acceptării (sau faptul că nu există o acceptare înregistrată). Ne ajunge
+     numai pe calea aleasă de dumneavoastră: prin programul de e-mail al calculatorului sau prin
+     textul copiat. Mesajele primite la contact@bulkreporter.ro sunt găzduite de <strong>Zoho
+     Mail</strong>, serviciul pentru Uniunea Europeană al Zoho Corporation B.V., cu datele stocate în
+     Uniunea Europeană; Zoho le poate accesa din India pentru asistență tehnică, pe baza clauzelor
+     contractuale standard ale Uniunii Europene. Folosim aceste date pentru a vă trimite proforma și
+     cheia de licență și pentru a putea dovedi acceptarea termenilor. Temeiul legal este încheierea contractului, la cererea
+     dumneavoastră (art. 6 alin. (1) lit. (b) GDPR), și interesul nostru legitim de a dovedi
+     acceptarea termenilor (art. 6 alin. (1) lit. (f) GDPR). Dacă cererea nu este urmată de un
+     contract, o ștergem în cel mult 12 luni. Dacă cererea este urmată de un contract, păstrăm
+     datele din ea, inclusiv numele calculatorului și contul Windows care a acceptat termenii, pe
+     durata contractului și 3 ani după încetarea lui (art. 2517 Cod civil) sau, dacă există un
+     litigiu, până la soluționarea lui definitivă; facturile și celelalte documente contabile se
+     păstrează cât prevede Legea contabilității nr. 82/1991.</p>
+
+  <p><strong>Jurnalele.</strong> Jurnalele de funcționare BulkBackup se scriu numai pe calculatorul
+     dumneavoastră și pot conține denumiri de firme, căi de foldere și nume de conturi Windows.
+     Jurnalul serviciului (<code>%PROGRAMDATA%\BulkBackup\logs</code>) păstrează ultimele 30 de zile;
+     jurnalul ferestrei BulkBackup, în profilul fiecărui utilizator, și jurnalul programului de
+     instalare nu sunt șterse de aplicație după vechime (jurnalul programului de instalare, aflat
+     în folderul temporar, poate fi însă șters de Windows la curățarea fișierelor temporare).
+     Dezinstalarea nu le șterge.
+     Nu ne sunt transmise automat; ne ajung numai dacă alegeți dumneavoastră să ni le trimiteți
+     pentru depanare, caz în care le prelucrăm ca persoană împuternicită, potrivit secțiunii 12 din
+     termenii BulkBackup.</p>
+
+  <p>Utilizarea aplicației este guvernată de
+     <a href="/tools/backup/termeni.html">Termenii și condițiile BulkBackup</a>.</p>
 
   <h2>Anunțuri despre versiuni noi</h2>
   <p>Dacă aveți sau ați avut o licență Bulk Reporter, vă putem trimite, pe adresa de email
