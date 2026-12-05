@@ -194,8 +194,8 @@
      sincronizat în cloud), și <strong>nu ne transmite niciodată bazele de date, copiile sau
      datele contabile</strong> ale firmelor dumneavoastră.</p>
 
-  <p><strong>Statistici de utilizare.</strong> Începând cu versiunea 1.0.2, serviciul BulkBackup
-     ne transmite, prin același serviciu de analiză, <strong>PostHog</strong> (PostHog EU Cloud,
+  <p><strong>Statistici de utilizare.</strong> Începând cu versiunea 1.0.2, numai dacă vă dați
+     acordul, serviciul BulkBackup ne transmite, prin același serviciu de analiză, <strong>PostHog</strong> (PostHog EU Cloud,
      cu datele stocate în UE), că a fost instalat sau actualizat (la o actualizare, și versiunea
      anterioară; la prima transmitere, și dacă existau deja copieri în istoric) și, cel mult o dată pe zi, că rulează. Primele mesaje pleacă la aproximativ un
      minut după pornirea serviciului. Aceste mesaje conțin versiunea aplicației și a sistemului de operare, starea
@@ -206,20 +206,30 @@
      <strong>nu conțin niciodată</strong> denumiri de firme, coduri de identificare fiscală,
      căi de foldere, nume de calculatoare sau de utilizatori ori date din bazele Saga.</p>
 
-  <p>Mesajele sunt asociate aceluiași <strong>identificator al calculatorului</strong> descris mai
-     sus la aplicația desktop Bulk Reporter: este derivat din configurația calculatorului și
-     folosit și la emiterea licenței, deci este un identificator <strong>pseudonim, nu
-     anonim</strong>. Dacă pe același calculator folosiți și Bulk Reporter, datele celor două
-     aplicații pot fi asociate între ele. Adresa IP nu este stocată și nu se deduce din ea
-     nicio localizare. Păstrarea datelor și drepturile dumneavoastră sunt cele de la Bulk
-     Reporter.</p>
+  <p>Mesajele sunt asociate cu un <strong>identificator pseudonim al calculatorului, propriu
+     aplicației BulkBackup</strong>, derivat din identificatorul calculatorului din cererea de
+     licență, astfel încât nu se asociază automat cu datele aplicației Bulk Reporter. Fiind un
+     identificator <strong>pseudonim, nu anonim</strong>, îl putem asocia cu licența
+     dumneavoastră, numai pentru asistență tehnică; tratăm, prin urmare, aceste date ca date cu
+     caracter personal, iar drepturile descrise mai jos se aplică și asupra lor. Adresa IP nu
+     este stocată și nu se deduce din ea nicio localizare. Datele statisticilor de utilizare
+     BulkBackup se păstrează <strong>cel mult 12 luni de la primire, după care se șterg
+     automat</strong>; pentru BulkBackup, acest termen înlocuiește regula de păstrare descrisă
+     mai sus la Bulk Reporter.</p>
 
-  <p>Statisticile sunt pornite implicit, iar programul de instalare le anunță pe ultima sa
-     pagină. Se pot <strong>opri oricând</strong> din fereastra BulkBackup → Setări → Avansat →
-     Statistici de utilizare (setările se schimbă dintr-un cont de administrator Windows).
-     Dacă sunt oprite, serviciul nu mai înregistrează și nu mai transmite nimic, iar mesajele care
-     așteptau să fie transmise se șterg. Temeiul legal este interesul legitim (art. 6 alin. (1)
-     lit. (f) GDPR) de a menține și îmbunătăți produsul.</p>
+  <p>Statisticile sunt <strong>oprite implicit</strong> și se transmit numai cu acordul
+     dumneavoastră, dat la instalare, prin bifarea căsuței „Sunt de acord ca BulkBackup să
+     trimită statistici de utilizare”, care la o instalare nouă nu este bifată în prealabil, sau
+     ulterior, din fereastra BulkBackup → Setări → Avansat → Statistici de utilizare (setările se
+     schimbă dintr-un cont de administrator Windows). La o instalare silențioasă, parametrul
+     <code>/TELEMETRY=1</code> le pornește, iar <code>/TELEMETRY=0</code> le oprește; fără acest
+     parametru, ele rămân oprite la o instalare nouă, iar la o actualizare se păstrează alegerea
+     anterioară. Dacă sunt oprite, serviciul nu mai
+     înregistrează și nu mai transmite nimic, iar mesajele care așteptau să fie transmise se
+     șterg. Aplicația funcționează identic, cu sau fără acord. Temeiul legal este
+     <strong>consimțământul dumneavoastră</strong> (art. 6 alin. (1) lit. (a) GDPR și art. 4
+     alin. (5) din Legea nr. 506/2004), pe care îl puteți retrage oricând din Setări, fără a
+     afecta legalitatea transmiterilor anterioare.</p>
 
   <p><strong>Verificarea actualizărilor.</strong> Începând cu versiunea 1.0.2, pictograma BulkBackup
      de lângă ceas verifică dacă există o versiune nouă, la pornire și apoi o dată pe zi cât timp
@@ -244,7 +254,9 @@
 
   <p><strong>Cererea de licență.</strong> Ca la Bulk Reporter, cheia de licență se verifică pe
      calculatorul dumneavoastră, fără conexiune la internet. Cererea de licență conține
-     denumirea firmei și CIF-ul completate de dumneavoastră, eventualele observații, numele și
+     denumirea firmei și CIF-ul completate de dumneavoastră, numele și funcția persoanei care o
+     trimite, împreună cu declarația acesteia că poate reprezenta firma și că acceptă, în numele
+     ei, termenii BulkBackup, eventualele observații, numele și
      identificatorul calculatorului, versiunea aplicației și ultima acceptare a termenilor
      înregistrată la instalare: versiunea termenilor, data și ora acceptării, contul Windows care
      i-a acceptat și modul acceptării (sau faptul că nu există o acceptare înregistrată). Ne ajunge
@@ -256,7 +268,11 @@
      cheia de licență și pentru a putea dovedi acceptarea termenilor. Temeiul legal este încheierea contractului, la cererea
      dumneavoastră (art. 6 alin. (1) lit. (b) GDPR), și interesul nostru legitim de a dovedi
      acceptarea termenilor (art. 6 alin. (1) lit. (f) GDPR). Dacă cererea nu este urmată de un
-     contract, o ștergem în cel mult 12 luni.</p>
+     contract, o ștergem în cel mult 12 luni. Dacă cererea este urmată de un contract, păstrăm
+     datele din ea, inclusiv numele calculatorului și contul Windows care a acceptat termenii, pe
+     durata contractului și 3 ani după încetarea lui (art. 2517 Cod civil) sau, dacă există un
+     litigiu, până la soluționarea lui definitivă; facturile și celelalte documente contabile se
+     păstrează cât prevede Legea contabilității nr. 82/1991.</p>
 
   <p><strong>Jurnalele.</strong> Jurnalele de funcționare BulkBackup se scriu numai pe calculatorul
      dumneavoastră și pot conține denumiri de firme, căi de foldere și nume de conturi Windows.
