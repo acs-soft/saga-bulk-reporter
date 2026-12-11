@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--
+    FROZEN COPY: the version of 2026-12-04, kept forever at this URL (the installer of 1.0.2 links it).
+    Never edit it after publishing; change tools/backup/termeni.html and add a new termeni-<date>.html.
+
+    Reflects the owner's decisions of 2026-12-05, taken after a legal review (acs-soft/saga-backup-app#6).
+
+    BulkBackup's own Terms. They are NOT generated: the root termeni.html is exported from the
+    license-manager template and covers Bulk Reporter only, so it must not be edited for BulkBackup.
+    This page follows that one's style, adapted to a Windows service that copies Saga databases on a
+    schedule.
+
+    Structure (the owner's instruction of 2026-12-04: no warranty, the product is "as is", all
+    responsibility lies with the customer, as far as Romanian law allows): 6 no warranty ("ca atare"),
+    7 the customer's exclusive risk and responsibility (plus an indemnity for claims of the customer's
+    clients), 8 exclusion of liability, with a fallback cap (the price paid in the last 12 months, zero
+    in the trial) and the mandatory carve-out (intention, gross negligence, bodily harm, art. 1355
+    Cod civil: do not remove it, it keeps the rest valid; it also covers the section 7 indemnity),
+    13 law and courts, 14 final clauses.
+    Sections 6, 7, 8 and 13 are art. 1203 clauses: they bind only after an express, written,
+    separate acceptance. The installer asks for it with the checkbox
+    „Accept expres secțiunile 6, 7, 8 și 13 (art. 1203 Cod civil)” (MyClausesCaption in
+    saga-backup-app's installer/setup.iss) or, in a silent install, /ACCEPTTERMS=<terms version>.
+    From 1.0.2, saga-backup-app's installer/terms.txt must carry the preamble sentence about
+    professionals („Aplicația este destinată exclusiv profesioniștilor…”) and the text of sections 6,
+    7, 8 and 13 verbatim (the installer's Terms page shows it; a test there compares them): change
+    them there too.
+
+    Versioning: every published version stays forever at termeni-YYYY-MM-DD.html (a frozen copy,
+    its canonical pointing to itself, a note linking the current version); termeni.html is always the
+    current version. When the text changes: copy the new text to a new termeni-<date>.html, bump
+    terms-version, the lead line's date and the dates/URLs in the text here, together with
+    saga-backup-app's installer/terms.txt and MyTermsVersion in installer/setup.iss (a test there
+    checks the dates). Never edit a published termeni-<date>.html.
+
+    The URL https://bulkreporter.ro/tools/backup/termeni.html is fixed (the BulkBackup page, its
+    footer, the privacy policy link it; the installer links the versioned copy).
+
+    The disclaimer at the bottom is BulkBackup's ProductDisclaimer, as in tools/backup/index.html.
+  -->
+  <title>Termeni și condiții | BulkBackup</title>
+  <meta name="terms-version" content="2026-12-04">
+  <link rel="canonical" href="https://bulkreporter.ro/tools/backup/termeni-2026-12-04.html">
+
+  <link rel="icon" href="/tools/backup/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/tools/backup/apple-touch-icon.png">
+
+  <style>
+    body { max-width: 720px; margin: 40px auto; padding: 0 20px;
+           font-family: -apple-system, "Segoe UI", sans-serif;
+           line-height: 1.6; color: #262626; }
+    h1 { font-size: 1.75rem; margin: 0 0 .25rem; }
+    h2 { font-size: 1.15rem; margin: 2rem 0 .5rem; color: #0066CC; }
+    a { color: #0066CC; overflow-wrap: anywhere; }
+    .lead { color: #555; margin: 0 0 1.5rem; }
+    .scope { background: #f3f7fc; border-left: 3px solid #0066CC;
+             padding: .85rem 1rem; margin: 0 0 1.25rem; border-radius: 3px; }
+    .scope p:last-child { margin-bottom: 0; }
+    .version-note { background: #fff8e6; border-left: 3px solid #c58a00;
+                    padding: .6rem 1rem; margin: 0 0 1.25rem; border-radius: 3px; font-size: .95rem; }
+    .small { font-size: .9rem; color: #555; }
+    .rule { border: none; border-top: 1px solid #e2e6ea; margin: 1.75rem 0; }
+    code { font-family: Consolas, "Courier New", monospace; font-size: .9em;
+           background: #f2f4f7; padding: 0 .25em; border-radius: 2px;
+           overflow-wrap: anywhere; }
+    code.nw { white-space: nowrap; }
+    .disclaimer { font-size: .85rem; color: #555; margin-top: 1.5rem; }
+    ul { padding-left: 1.25rem; }
+    li { margin-bottom: .35rem; }
+  </style>
+</head>
+<body>
+<p class="version-note">Aceasta este versiunea din 4 decembrie 2026 (2026-12-04) a termenilor
+BulkBackup, păstrată permanent la această adresă. Versiunea în vigoare:
+<a href="/tools/backup/termeni.html">bulkreporter.ro/tools/backup/termeni.html</a>.</p>
+<h1>Termeni de licențiere și utilizare</h1>
+<p class="lead"><strong>BulkBackup</strong> &middot; versiunea din 4 decembrie 2026, în vigoare din
+4 decembrie 2026 &middot; ACS SOFT CONSULT SRL &middot; contact@bulkreporter.ro</p>
+
+<p>Acești termeni se aplică instalării și utilizării aplicației
+<strong>BulkBackup</strong> („Aplicația”), care face copii de siguranță ale bazelor de date ale
+programului de contabilitate Saga C 3.x și este pusă la dispoziție de <strong>ACS SOFT CONSULT
+SRL</strong>, cu sediul în Municipiul București, Sector 6, Str. Sg. Constantin Moise nr. 5D, Bl. 2,
+Sc. 2, Ap. B5, înregistrată la registrul comerțului sub nr. J2024011763404, CUI 50227116
+(„Furnizorul” sau „noi”). Acești termeni formează contractul dintre Furnizor și firma sau profesionistul care
+utilizează Aplicația („Clientul” sau „dumneavoastră”). Aplicația cuprinde serviciul Windows
+BulkBackup, care face copierile, și fereastra BulkBackup, care se deschide din pictograma de lângă
+ceas.</p>
+
+<p><strong>Aplicația este destinată exclusiv profesioniștilor (art. 3 Cod civil), de exemplu societăți,
+persoane fizice autorizate, întreprinderi individuale sau familiale și cabinete de profesii liberale;
+Furnizorul nu încheie contracte cu consumatori. Acceptând, declarați că instalați și utilizați
+Aplicația în activitatea profesională a Clientului.</strong></p>
+
+<div class="scope">
+  <p><strong>Când se aplică acești termeni.</strong> Prezentele condiții guvernează
+  <strong>perioada de probă</strong> și orice utilizare a Aplicației, cu sau fără plată.</p>
+  <p><strong>Dacă ați încheiat cu Furnizorul un contract semnat pentru Aplicație, acel
+  contract prevalează</strong>, pentru perioada de după semnarea lui, în privința aspectelor pe care
+  le reglementează; în rest, se completează cu prezentele condiții.</p>
+  <p><strong>Condițiile comerciale</strong> (preț, durată, reînnoire, asistență tehnică și
+  actualizări) sunt cele din proforma emisă la achiziție și, dacă ați încheiat un contract semnat,
+  cele prevăzute în acesta.</p>
+  <p>Acești termeni privesc numai BulkBackup. Aplicația Bulk Reporter are
+  <a href="/termeni.html">termenii săi</a>, pe care prezentele condiții nu îi modifică.</p>
+</div>
+
+<p><strong>Cum acceptați acești termeni.</strong> Programul de instalare afișează, la fiecare
+instalare și actualizare interactivă, un rezumat al acestor termeni, textul integral al secțiunilor
+6, 7, 8 și 13 și adresa permanentă a acestei versiuni. Îi acceptați alegând „Accept
+termenii și condițiile” pe pagina „Termeni și condiții” a programului de instalare. Dacă nu îi
+acceptați, nu instalați și nu utilizați Aplicația.</p>
+
+<p>Până la începerea instalării puteți reveni la paginile anterioare cu butonul „Înapoi”, pentru a vă
+schimba alegerile, sau puteți renunța cu butonul „Anulează”; pagina „Gata de instalare” vă arată
+alegerile înainte de instalare. Acceptarea la instalare se înregistrează numai pe calculator, după
+cum se arată mai jos; Furnizorul o primește și o păstrează numai ca parte a cererii de Cheie de
+Licență. Textul acestei versiuni rămâne publicat permanent la adresa de mai jos, de unde îl puteți
+salva sau tipări. Părțile, profesioniști, convin că Furnizorul nu confirmă separat acceptarea făcută
+la instalare.</p>
+
+<p>Secțiunile <strong>6</strong> (fără garanții), <strong>7</strong> (riscul și responsabilitatea
+dumneavoastră), <strong>8</strong> (excluderea și limitarea răspunderii) și <strong>13</strong>
+(legea aplicabilă și litigiile) sunt clauze neuzuale în sensul <strong>art. 1203 Cod civil</strong>
+și produc efecte numai dacă le acceptați în mod expres, în scris, separat de acceptarea celorlalte
+prevederi. Le acceptați expres într-unul dintre aceste moduri:</p>
+<ul>
+  <li>la instalare, bifând căsuța separată „Accept expres secțiunile 6, 7, 8 și 13 (art. 1203 Cod
+    civil)” de pe pagina „Termeni și condiții” a programului de instalare, care cuprinde textul
+    acestor secțiuni; fără ea, instalarea nu continuă;</li>
+  <li>la o instalare silențioasă, prin parametrul de instalare
+    <code class="nw">/ACCEPTTERMS=2026-12-04</code>, descris mai jos;</li>
+  <li>printr-un contract, o comandă sau un document de acceptare, semnate de reprezentantul legal al
+    Clientului, olograf sau cu semnătură electronică calificată, care fac trimitere la acești
+    termeni.</li>
+</ul>
+
+<p><strong>Confirmarea pentru licența cu plată.</strong> Pentru licența cu plată, acceptarea acestor
+termeni de către Client se confirmă și prin declarația din cererea de Cheie de Licență, trimisă de
+la o adresă de e-mail a firmei (secțiunea 1). Dacă preferați, reprezentantul legal al Clientului
+poate semna, olograf (trimițându-ne documentul scanat) sau cu semnătură electronică calificată, un
+document de o pagină prin care Clientul acceptă acești termeni, inclusiv, în mod expres, secțiunile
+6, 7, 8 și 13; vi-l trimitem la cerere. Acest document este opțional: emiterea Cheii de Licență nu
+depinde de el.</p>
+
+<p><strong>Instalarea silențioasă (fără fereastră).</strong> Cu parametrii <code>/SILENT</code> sau
+<code>/VERYSILENT</code>, programul de instalare nu afișează termenii și refuză să instaleze dacă
+nu primește și parametrul <code class="nw">/ACCEPTTERMS=2026-12-04</code>, cu data versiunii acestor termeni.
+Folosind acest parametru, administratorul care instalează declară că a citit acești termeni și că
+îi acceptă în numele Clientului, inclusiv, în mod expres, secțiunile 6, 7, 8 și 13. Statisticile de
+utilizare (secțiunea 5) sunt opționale: parametrul <code class="nw">/TELEMETRY=1</code> le pornește,
+iar <code class="nw">/TELEMETRY=0</code> le oprește; fără acest parametru, ele rămân oprite la o
+instalare nouă, iar la o actualizare se păstrează alegerea anterioară. Folosind parametrul
+<code class="nw">/TELEMETRY=1</code>, administratorul care instalează își dă acordul pentru
+statistici în numele Clientului.</p>
+
+<p><strong>Persoana care instalează Aplicația declară că este împuternicită să accepte acești
+termeni în numele Clientului.</strong></p>
+
+<p><strong>Evidența acceptării.</strong> Fiecare acceptare se înregistrează pe calculator, în
+fișierul <code>%PROGRAMDATA%\BulkBackup\terms-acceptance.log</code>: data și ora, versiunea
+termenilor, modul acceptării (în fereastra programului de instalare sau prin parametrul de instalare
+silențioasă), contul Windows care a instalat și versiunea programului de instalare. Fișierul rămâne
+pe calculator și după dezinstalare, iar cererea de Cheie de Licență cuprinde ultima acceptare
+înregistrată.</p>
+
+<p><strong>Instalările anterioare versiunii 1.0.2.</strong> Versiunile 1.0.0 și 1.0.1 ale
+Aplicației nu cereau acceptarea acestor termeni; pentru instalările făcute cu ele, acești termeni se
+aplică de la acceptarea lor într-unul dintre modurile de mai sus, de exemplu la instalarea versiunii
+1.0.2 sau a uneia ulterioare. Licența cu plată se emite, și pentru ele, numai cu declarația de la
+secțiunea 1.</p>
+
+<p class="small"><strong>Versiunile termenilor.</strong> Aceasta este versiunea din 4 decembrie
+2026, publicată permanent la
+<a href="https://bulkreporter.ro/tools/backup/termeni-2026-12-04.html">https://bulkreporter.ro/tools/backup/termeni-2026-12-04.html</a>.
+Versiunea în vigoare se găsește întotdeauna la
+<a href="https://bulkreporter.ro/tools/backup/termeni.html">https://bulkreporter.ro/tools/backup/termeni.html</a>.
+Modificarea termenilor este descrisă la secțiunea 14.</p>
+
+<hr class="rule">
+
+<h2>1. Ce primiți</h2>
+<p>Un drept de utilizare <strong>neexclusiv, netransmisibil și limitat în timp</strong>
+asupra Aplicației, pe durata perioadei de probă sau a licenței plătite. Dreptul de utilizare vă
+permite să instalați Aplicația pe un singur calculator și să o rulați, inclusiv ca serviciu Windows,
+pentru copierea, verificarea și restaurarea bazelor de date Saga, fără limită teritorială.</p>
+<p><strong>Încheierea contractului.</strong> Pentru perioada de probă, contractul de licență
+gratuită se încheie la instalare, prin acceptarea acestor termeni; perioada de probă durează 30 de
+zile (secțiunea 2). Contractul de licență cu plată se încheie la emiterea Cheii de Licență, pe care
+Furnizorul o emite în cel mult 5 zile lucrătoare de la încasarea plății proformei; dacă nu o emite
+în acest termen, vă restituie plata. Licența durează de la
+emiterea Cheii de Licență până la data de expirare înscrisă în ea și afișată în Aplicație, potrivit
+duratei din proformă; prețul și durata din proformă fac parte din contract.</p>
+<p><strong>Declarația pentru licența cu plată.</strong> Pentru licența cu plată, cererea de Cheie
+de Licență se trimite de la o adresă de e-mail a firmei și cuprinde declarația persoanei care o
+trimite că are dreptul să reprezinte Clientul și că, în numele acestuia, acceptă acești termeni,
+inclusiv, în mod expres, secțiunile 6, 7, 8 și 13 (art. 1203 Cod civil), și că licența este
+solicitată pentru activitatea profesională a Clientului. Aplicația completează declarația cu
+numele, funcția, denumirea și codul de identificare fiscală introduse în cerere. Plata proformei
+confirmă această acceptare.</p>
+<p>Furnizorul emite proforma și Cheia de Licență numai pe numele unui profesionist identificat prin
+codul de identificare fiscală. Dacă Clientul este o persoană fizică, Furnizorul poate cere dovada
+înregistrării sale ca profesionist (de exemplu, certificatul de înregistrare fiscală sau în
+registrul profesiei) și poate refuza emiterea în lipsa acesteia.</p>
+<p>Cheia de Licență este emisă pentru <strong>un calculator</strong>, cel pe care este instalată
+Aplicația, de obicei calculatorul cu bazele de date Saga, și nu este valabilă pe alt calculator.
+Ea este legată de instalarea Windows a acelui calculator (identificatorul instalării Windows și
+numărul de serie al discului de sistem): după reinstalarea Windows sau înlocuirea discului de
+sistem este nevoie de o Cheie de Licență nouă. Furnizorul emite gratuit, la cerere, o Cheie de
+Licență nouă pentru perioada rămasă după orice reinstalare a Windows, înlocuire a discului de
+sistem sau a calculatorului; din acel moment, nu mai aveți dreptul să folosiți Cheia anterioară.</p>
+<p>Dacă data și ora calculatorului sunt date înapoi cu mai mult de 48 de ore, Aplicația nu mai
+recunoaște licența sau perioada de probă și nu mai face copii până când data și ora sunt
+corectate. Păstrarea corectă a datei și orei calculatorului vă revine (secțiunea 7).</p>
+
+<h2>2. Perioada de probă</h2>
+<p>Aplicația poate fi utilizată gratuit, cu funcționalitate completă, timp de <strong>30 de
+zile calendaristice</strong> de la prima pornire pe calculator, fără a fi necesare date de plată.
+Secțiunile 6, 7, 8 și 13 se aplică și în perioada de probă, în condițiile de mai sus.</p>
+<p>La expirare, copierea și verificarea copiilor încetează: nu se mai fac nici copierile
+programate, nici cele pornite din Aplicație, iar „Verifică doar copia” nu mai pornește. Copiile
+deja făcute rămân ale dumneavoastră, în folderul copiilor, și le puteți restaura în continuare
+din Aplicație, într-un folder sau în locul bazei de date în uz (secțiunea 10).</p>
+
+<h2>3. Ce nu este permis</h2>
+<p>Nu aveți dreptul să:</p>
+<ul>
+  <li>sublicențiați, cedați, închiriați, revindeți sau puneți Aplicația la dispoziția unui
+    terț;</li>
+  <li>decompilați, dezasamblați sau efectuați inginerie inversă asupra Aplicației, cu
+    excepția cazurilor prevăzute imperativ de lege;</li>
+  <li>eludați sau modificați mecanismul de licențiere ori verificarea calculatorului;</li>
+  <li>utilizați Aplicația pentru a dezvolta un produs concurent;</li>
+  <li>utilizați Aplicația asupra unor baze de date pentru care nu aveți un drept legitim de
+    acces;</li>
+  <li>utilizați Aplicația cu încălcarea termenilor licențelor software ale terților pe care
+    le dețineți, inclusiv a licenței programului Saga. Respectarea acestora vă revine
+    integral.</li>
+</ul>
+<p>Interdicțiile de mai sus nu restrâng drepturile prevăzute de art. 78–81 din Legea nr. 8/1996
+privind dreptul de autor și drepturile conexe, republicată (copia de arhivă sau de siguranță,
+analizarea, studierea și testarea funcționării Aplicației și decompilarea pentru interoperabilitate),
+în condițiile prevăzute acolo.</p>
+
+<h2>4. Cum lucrează Aplicația și ce se întâmplă cu datele dumneavoastră</h2>
+<p><strong>Aplicația rulează local</strong>, ca serviciu Windows, pe calculatorul pe care o
+instalați. Copiile se fac prin serverul Firebird al Saga. La copiere, Aplicația citește bazele de
+date Saga și <strong>nu modifică datele din ele</strong>.</p>
+<p><strong>Restaurarea.</strong> O bază de date Saga se schimbă numai când o cereți dumneavoastră,
+din pagina <strong>Restaurare</strong>, dintr-un cont de administrator Windows și cu confirmare: la
+<strong>înlocuirea bazei de date în uz</strong> a unei firme cu o copie. Pe durata înlocuirii, baza
+de date este închisă, așa că programul Saga trebuie închis pe toate stațiile. Se pierde tot ce s-a lucrat în
+Saga după data copiei. Baza de date înlocuită se păstrează, redenumită, în același folder; Aplicația
+nu o șterge niciodată.</p>
+<p><strong>Restaurarea de probă.</strong> Verificarea unei copii o restaurează de probă într-o bază
+de date temporară, scrisă lângă baza de date în uz (deci este nevoie de spațiu liber pe acel disc),
+care se șterge apoi, fără să atingă baza de date în uz. După copierile programate, Aplicația
+restaurează de probă, pe rând, cea mai nouă copie a fiecărei baze de date, dacă acea copie nu a fost
+deja verificată, începând cu bazele de date verificate cel mai demult, în timpul alocat (implicit 15
+minute); bazele de date rămase neverificate au prioritate la rundele următoare, cu cea mai nouă copie
+a lor. Restaurările de probă sunt pornite implicit și se pot opri din Setări → Avansat → Verificare
+prin restaurare. O restaurare de probă reușită arată că o copie se putea restaura în acel
+moment.</p>
+<p><strong>Copiile se scriu numai în folderul copiilor ales de dumneavoastră</strong>: pe
+calculator, pe un disc extern, pe o partajare de rețea sau într-un folder sincronizat în cloud.
+<strong>Bazele de date, copiile și datele contabile nu sunt transmise Furnizorului.</strong> Dacă
+alegeți o partajare de rețea sau un folder sincronizat în cloud, copiile ajung la acel echipament
+sau la acel serviciu, pe care le alegeți și le administrați dumneavoastră.</p>
+<p><strong>Păstrarea copiilor.</strong> Aplicația șterge automat copiile vechi, după regula de
+păstrare din <strong>Setări → General</strong>: implicit, ultimele 7 copii ale fiecărei firme și cel
+mult 30 de zile. Copiile vechi ale unei firme se șterg numai după o copiere reușită a acelei firme,
+fără să se aștepte restaurarea de probă a copiei noi; cea mai nouă copie nu se șterge niciodată.
+Copiile pe care le ștergeți sau le mutați dumneavoastră ori alte programe nu mai pot fi restaurate
+din Aplicație.</p>
+<p><strong>Activarea licenței nu necesită conexiune la internet.</strong> Cheia de Licență este
+verificată local, iar Aplicația nu se conectează la niciun server pentru activare. Cererea de
+Cheie de Licență pleacă numai când o trimiteți dumneavoastră, prin programul de e-mail al
+calculatorului sau ca text copiat.</p>
+<p>Copierea, verificarea și restaurarea funcționează fără conexiune la internet. Aplicația
+folosește internetul doar pentru:</p>
+<ul>
+  <li>statisticile de utilizare descrise la secțiunea 5, numai dacă v-ați dat acordul pentru
+    ele;</li>
+  <li>verificarea actualizărilor, descrisă la secțiunea 5.</li>
+</ul>
+<p><strong>Jurnalele de funcționare</strong> se scriu <strong>numai pe calculatorul
+dumneavoastră</strong>. Jurnalul serviciului, în <code>%PROGRAMDATA%\BulkBackup\logs</code>, păstrează
+ultimele 30 de zile de funcționare. Jurnalul ferestrei BulkBackup, în profilul fiecărui utilizator
+Windows, și jurnalul programului de instalare, în folderul temporar al contului care a instalat, nu
+sunt șterse de Aplicație după vechime (jurnalul programului de instalare, aflat în folderul temporar,
+poate fi însă șters de Windows la curățarea fișierelor temporare). Dezinstalarea nu le
+șterge. Jurnalele
+<strong>nu sunt transmise automat nicăieri</strong> și nu ajung la Furnizor decât dacă alegeți
+dumneavoastră să ni le trimiteți pentru depanare, caz în care se aplică secțiunea 12.</p>
+
+<h2>5. Statistici de utilizare și verificarea actualizărilor</h2>
+<p>Începând cu versiunea 1.0.2, numai dacă vă dați acordul, serviciul BulkBackup transmite către
+un serviciu de analiză găzduit în Uniunea Europeană (PostHog EU Cloud) că a fost instalat sau actualizat (la o actualizare,
+și versiunea anterioară; la prima transmitere, și dacă existau deja copieri în istoric) și, cel mult
+o dată pe zi, că rulează. Primele mesaje pleacă la aproximativ
+un minut după pornirea serviciului. Mesajele conțin date despre funcționare: versiunea Aplicației și
+a sistemului de operare, starea licenței și zilele rămase din perioada de probă, felul programării
+copierilor, dacă folderul copiilor este pe o partajare de rețea, câte firme sunt excluse de la
+copiere și, despre ultima copiere, rezultatul ei, câte firme s-au copiat și câte nu, de câte zile a
+avut loc și motivul unui eșec, dintr-o listă fixă. Aceste date <strong>nu conțin denumiri de firme,
+coduri de identificare fiscală, căi de foldere, nume de calculatoare sau de utilizatori ori date din
+bazele Saga</strong>. Ele sunt asociate cu un identificator pseudonim al calculatorului, propriu
+aplicației BulkBackup, derivat din identificatorul calculatorului din cererea de Cheie de Licență,
+astfel încât nu se asociază automat cu datele aplicației Bulk Reporter. Identificatorul este
+<strong>pseudonim, nu anonim</strong>: Furnizorul îl poate asocia cu licența dumneavoastră, numai
+pentru asistență tehnică, iar statisticilor li se aplică secțiunea 12. Datele statisticilor se
+păstrează cel mult 12 luni de la primire, după care se șterg automat.</p>
+<p><strong>Statisticile se transmit numai cu acordul dumneavoastră</strong> (art. 4 alin. (5) din
+Legea nr. 506/2004), dat la instalare, prin bifarea căsuței „Sunt de acord ca BulkBackup să trimită
+statistici de utilizare”, care la o instalare nouă nu este bifată în prealabil, sau ulterior, din
+fereastra BulkBackup → Setări → Avansat → Statistici de utilizare, dintr-un cont de administrator
+Windows. La o instalare silențioasă, parametrul <code class="nw">/TELEMETRY=1</code> pornește
+statisticile, iar <code class="nw">/TELEMETRY=0</code> le oprește; fără acest parametru, ele rămân
+oprite la o instalare nouă, iar la o actualizare se păstrează alegerea anterioară. Vă puteți retrage
+acordul oricând, din Setări. Dacă sunt oprite, serviciul nu mai înregistrează și nu mai transmite
+nimic, iar mesajele care așteptau să fie transmise se șterg. Aplicația funcționează identic, cu sau
+fără acord, iar licența nu depinde de el.</p>
+<p>Alegerea făcută la instalare se înregistrează pe calculator, în fișierul
+<code>%PROGRAMDATA%\BulkBackup\telemetry-consent.log</code>: data și ora, acordul dat sau refuzat,
+modul alegerii (în fereastra programului de instalare sau la instalarea silențioasă), contul Windows
+care a instalat și versiunea programului de instalare. Fișierul rămâne pe calculator și după
+dezinstalare și nu ne este transmis.</p>
+<p><strong>Verificarea actualizărilor.</strong> Pictograma BulkBackup de lângă ceas verifică dacă
+există o versiune nouă, la pornire și apoi o dată pe zi; după o verificare nereușită, reîncearcă
+peste o oră. Verificarea o face pictograma fiecărui utilizator conectat la calculator. Ea întreabă
+GitHub, serviciul pe care publicăm versiunile Aplicației, iar dacă de acolo nu primește un răspuns
+valid, citește pagina BulkBackup de pe bulkreporter.ro. Cererea nu conține date despre dumneavoastră
+sau despre firmele dumneavoastră; serverul care o primește vede, ca la orice conexiune la internet,
+adresa IP a calculatorului. Verificarea nu are o setare de oprire și nu se oprește odată cu
+statisticile de utilizare. O versiune nouă nu se instalează automat: Aplicația doar o anunță.</p>
+<p>Detaliile se găsesc în <a href="/confidentialitate.html">Politica de confidențialitate</a>,
+secțiunea „Aplicația BulkBackup”.</p>
+
+<h2>6. Fără garanții</h2>
+<p>În cea mai mare măsură permisă de lege, Aplicația este pusă la dispoziție <strong>„ca
+atare”</strong> și <strong>„așa cum este disponibilă”</strong>, <strong>fără nicio garanție</strong>,
+expresă sau implicită. Furnizorul nu garantează, între altele, că Aplicația este potrivită unui
+anumit scop, că funcționează fără întreruperi sau fără erori, că o copie de siguranță se va face, că
+va reuși sau că se va putea restaura.</p>
+<p>Descrierile Aplicației de pe site, din Aplicație sau din alte materiale ale Furnizorului arată
+cum funcționează aceasta și nu constituie garanții.</p>
+<p>O copiere poate să nu se facă, să nu reușească sau să nu se poată restaura și din cauze din
+afara Aplicației, de exemplu: un calculator oprit, un folder inaccesibil sau fără spațiu, un disc
+defect, serverul Firebird oprit, o bază de date deteriorată, un alt program care blochează
+fișierele ori un program de tip ransomware.</p>
+<p>Furnizorul <strong>nu este afiliat producătorului programului Saga</strong>. Aplicația este un
+produs independent. Modificările aduse de producătorul Saga programului sau structurii bazelor de
+date pot face ca Aplicația să nu mai funcționeze, temporar sau definitiv.</p>
+
+<h2>7. Riscul și responsabilitatea dumneavoastră</h2>
+<p>Utilizarea Aplicației și rezultatele ei sunt <strong>pe riscul dumneavoastră exclusiv</strong>.
+Aplicația este un instrument care reduce riscul pierderii datelor, dar nu îl elimină.</p>
+<p><strong>Întreaga responsabilitate</strong> pentru datele dumneavoastră, pentru evidența
+contabilă și pentru copiile de siguranță vă revine. Vă revine, în special:</p>
+<ul>
+  <li>să alegeți folderul copiilor și să vă asigurați că rămâne accesibil și are spațiu
+    suficient;</li>
+  <li>să păstrați corecte data și ora calculatorului pe care rulează Aplicația;</li>
+  <li>să urmăriți notificările și starea copiilor din Aplicație și să remediați problemele
+    semnalate; notificările apar numai utilizatorilor conectați la calculatorul pe care rulează
+    Aplicația, în a căror sesiune rulează pictograma BulkBackup, și numai potrivit setării Notificări
+    din Setări → Avansat;</li>
+  <li><strong>să verificați periodic</strong> că există copii recente ale tuturor firmelor de care
+    aveți nevoie și că acestea se pot restaura, inclusiv prin restaurări de probă, de exemplu cu
+    „Verifică doar copia” din pagina Restaurare;</li>
+  <li><strong>să păstrați copii independente</strong>, în afara calculatorului cu bazele de date
+    (pe alt suport sau în altă locație), astfel încât o defecțiune, un furt, un incendiu sau un
+    program de tip ransomware să nu afecteze deodată bazele de date și toate copiile;</li>
+  <li>să alegeți copia folosită la o restaurare și să verificați rezultatul acesteia.</li>
+</ul>
+<p>O restaurare de probă reușită arată doar că o copie se putea restaura în acel moment. Ea nu
+arată că datele din copie sunt corecte sau complete și nici că o copie nu se va deteriora ulterior
+pe suportul pe care se află. O copie cuprinde baza de date așa cum era în momentul copierii; ce s-a
+lucrat în Saga după aceea nu se găsește în ea.</p>
+<p>Dacă folosiți Aplicația pentru datele clienților dumneavoastră, răspunderea față de aceștia vă
+revine exclusiv. Vă obligați să despăgubiți Furnizorul pentru sumele pe care acesta trebuie să le
+plătească clienților dumneavoastră sau altor terți, prin hotărâre definitivă ori prin tranzacție la
+care v-ați dat acordul, pentru pretenții legate de utilizarea Aplicației de către dumneavoastră,
+precum și pentru cheltuielile de judecată și onorariile de avocat rezonabile aferente. Furnizorul vă
+notifică pretenția fără întârziere, vă permite să participați la apărare și nu încheie o tranzacție
+fără acordul dumneavoastră, care nu poate fi refuzat nejustificat.</p>
+
+<h2>8. Excluderea și limitarea răspunderii</h2>
+<p>În cea mai mare măsură permisă de lege, <strong>Furnizorul nu răspunde pentru niciun
+prejudiciu</strong>, de orice natură, contractual sau delictual, legat de Aplicație, de utilizarea
+ei sau de imposibilitatea de a o utiliza, inclusiv pentru:</p>
+<ul>
+  <li><strong>pierderea sau alterarea datelor</strong> ori imposibilitatea de a le restaura,
+    inclusiv când o copie lipsește, nu s-a făcut, nu se poate restaura sau a fost ștearsă după
+    regula de păstrare;</li>
+  <li>costurile de refacere a datelor sau a evidenței contabile;</li>
+  <li>prejudiciile indirecte, beneficiile nerealizate sau întreruperea activității;</li>
+  <li>amenzile ori penalitățile aplicate de autorități.</li>
+</ul>
+<p>Numai dacă excluderea de mai sus ar fi considerată inaplicabilă, răspunderea totală a
+Furnizorului, pentru toate cauzele legate de Aplicație, nu poate depăși <strong>prețul plătit de
+dumneavoastră pentru Aplicație în ultimele 12 luni</strong> dinaintea faptului care a cauzat
+prejudiciul. În perioada de probă, Aplicația fiind pusă la dispoziție gratuit, această limită este
+zero.</p>
+<p><strong>Excluderile și limitările din secțiunile 6, 7 și 8, precum și obligația de despăgubire
+din secțiunea 7, nu se aplică</strong> prejudiciilor cauzate cu intenție sau din culpă gravă,
+prejudiciilor cauzate integrității fizice sau psihice ori sănătății unei persoane, pretențiilor
+întemeiate pe asemenea prejudicii și nici situațiilor în care legea interzice limitarea
+răspunderii.</p>
+
+<h2>9. Actualizări și asistență tehnică</h2>
+<p>Versiunile noi ale Aplicației se publică pe
+<a href="/tools/backup/">bulkreporter.ro/tools/backup</a>. O versiune nouă se instalează peste cea
+existentă și păstrează setările, licența și istoricul copiilor. Instalarea unei actualizări vă
+revine dumneavoastră; Aplicația nu se actualizează singură. Fiecare instalare sau actualizare
+interactivă afișează din nou termenii, care trebuie acceptați.</p>
+<p>Asistența tehnică se solicită la <strong>contact@bulkreporter.ro</strong> sau la telefon
+0744 827 687. Condițiile asistenței tehnice și ale actualizărilor sunt cele comunicate la
+momentul achiziției sau prevăzute în contractul semnat.</p>
+
+<h2>10. Încetarea dreptului de utilizare</h2>
+<p>Dreptul de utilizare încetează la sfârșitul perioadei de probă sau al licenței. Din acel
+moment Aplicația nu mai face copii și nu le mai verifică. Copiile deja făcute rămân ale
+dumneavoastră, în folderul copiilor. Vă rămâne, gratuit, un drept de utilizare limitat la
+restaurarea acestor copii din Aplicație, într-un folder sau în locul bazei de date în uz. Acestei
+utilizări i se aplică în continuare prezentele condiții, inclusiv secțiunile 6, 7 și 8.</p>
+<p>Puteți dezinstala Aplicația oricând. Dezinstalarea oprește copierile, dar nu șterge copiile
+făcute până atunci. Setările, licența, istoricul copiilor, jurnalele, evidența acceptării
+termenilor și evidența acordului pentru statistici rămân pe calculator, în <code>%PROGRAMDATA%\BulkBackup</code>, pentru o eventuală
+reinstalare; ștergerea lor vă revine.</p>
+
+<h2>11. Proprietate intelectuală</h2>
+<p>Toate drepturile asupra Aplicației aparțin Furnizorului, cu excepția componentelor terților
+incluse în ea, care rămân supuse licențelor lor, menționate în fișierul
+<code>THIRD-PARTY-NOTICES.md</code> livrat cu Aplicația. Clauzele acestor termeni privind garanțiile, răspunderea și despăgubirea sunt
+stabilite numai de Furnizor, nu de autorii componentelor terților, care nu își asumă prin ele nicio
+obligație față de dumneavoastră; acești termeni nu restrâng drepturile pe care licențele acelor
+componente vi le acordă. În rest, primiți doar dreptul de utilizare descris mai sus.</p>
+<p>Pentru sugestiile și propunerile de îmbunătățire pe care ni le transmiteți, ne acordați o
+licență neexclusivă și gratuită, pe întreaga durată a protecției, pentru orice teritoriu, cu dreptul
+de a le reproduce, adapta, distribui și comunica public, inclusiv în Aplicație și în alte produse ale
+Furnizorului. Sugestiile nu vă conferă drepturi asupra Aplicației.</p>
+
+<h2>12. Protecția datelor cu caracter personal</h2>
+<p>Pentru datele din Saga și din copii, la utilizarea obișnuită a Aplicației,
+<strong>Furnizorul nu este persoană împuternicită</strong>, întrucât aceste date nu ajung la
+Furnizor. Față de aceste date acționați în calitate de operator sau, după caz, de persoană
+împuternicită a clienților dumneavoastră. Nu este necesar un acord de prelucrare (DPA) pentru
+utilizarea obișnuită a Aplicației.</p>
+<p>Furnizorul prelucrează, în calitate de operator, datele din cererea de Cheie de Licență
+(inclusiv acceptarea termenilor și declarația de la secțiunea 1, pe care le cuprinde), datele dumneavoastră de contact și de facturare,
+datele de licențiere și statisticile de utilizare de la secțiunea 5. Detaliile, inclusiv termenele
+de păstrare și drepturile dumneavoastră, se găsesc în
+<a href="/confidentialitate.html">Politica de confidențialitate</a> de pe bulkreporter.ro.</p>
+<p><strong>Materialele trimise pentru depanare.</strong> Dacă alegeți să ne trimiteți jurnale sau
+o copie a unei baze de date, le prelucrăm <strong>numai în calitate de persoană împuternicită</strong>
+a dumneavoastră sau, dacă dumneavoastră sunteți persoana împuternicită a clienților dumneavoastră, în
+calitate de persoană împuternicită secundară (art. 28 alin. (4) GDPR). În acest din urmă caz,
+garantați că aveți autorizarea clienților dumneavoastră pentru a ne implica. Pentru aceste
+materiale, prezenta secțiune ține loc de contract de prelucrare (art. 28 alin. (3) GDPR):</p>
+<ul>
+  <li><strong>Obiectul și scopul:</strong> analiza și remedierea problemei pe care ne-o semnalați;
+    nu folosim materialele în alt scop.</li>
+  <li><strong>Durata:</strong> durata solicitării. În cel mult 30 de zile de la închiderea
+    solicitării sau mai devreme, la cererea dumneavoastră, ștergem materialele, cu toate copiile lor,
+    de pe echipamentele Furnizorului și din căsuța de e-mail, inclusiv din folderul mesajelor șterse,
+    ori vi le returnăm, dacă cereți aceasta, în afara cazului în care legea ne obligă să le păstrăm.
+    Potrivit Zoho, după această ștergere mesajele mai rămân pe serverele Zoho cel mult 30 de zile și
+    în copiile de siguranță ale Zoho încă cel mult 3 luni, după care sunt șterse definitiv; în acest
+    interval nu le accesăm și nu le folosim.</li>
+  <li><strong>Categoriile de date și de persoane vizate:</strong> jurnalele pot conține denumiri și
+    coduri fiscale ale firmelor, căi de foldere, nume de calculatoare și de conturi Windows. O copie a
+    unei baze de date Saga cuprinde toate datele contabile din ea, inclusiv date despre clienți,
+    furnizori, angajați și persoane de contact: nume, adrese, conturi bancare și, în evidența
+    salariilor, codul numeric personal, datele salariale și, după caz, date privind concediile
+    medicale (date privind sănătatea).</li>
+  <li><strong>Instrucțiunile:</strong> prelucrăm materialele numai pe baza instrucțiunilor
+    dumneavoastră documentate, adică solicitarea de asistență și mesajele ulterioare, inclusiv în
+    privința transferurilor, în afara cazului în care legea ne obligă altfel; în acest caz vă
+    informăm, dacă legea permite.</li>
+  <li><strong>Confidențialitatea:</strong> materialele sunt accesate numai de persoanele care
+    lucrează la solicitare, care s-au angajat să respecte confidențialitatea sau au o obligație
+    legală de confidențialitate. Nu le dezvăluim terților.</li>
+  <li><strong>Securitatea (art. 32 GDPR):</strong> aplicăm măsuri tehnice și organizatorice
+    adecvate riscului, între care accesul restricționat la persoanele de mai sus. Materialele se
+    stochează numai în Spațiul Economic European: pe echipamentele Furnizorului și, cât timp se află
+    în căsuța de e-mail, în centrele de date din Uniunea Europeană ale furnizorului de e-mail de la
+    punctul următor.</li>
+  <li><strong>Persoanele împuternicite secundare și transferul:</strong> materialele ne parvin pe
+    e-mail, la contact@bulkreporter.ro. Această adresă este găzduită de Zoho Mail, serviciul pentru
+    Uniunea Europeană (mail.zoho.eu) al Zoho Corporation B.V., din Țările de Jos, la care materialele
+    rămân până la ștergerea lor potrivit punctului „Durata”. Potrivit Zoho, datele serviciului pentru
+    Uniunea Europeană sunt stocate în centrele sale de date din Uniunea Europeană (Țările de Jos și
+    Irlanda). Ne autorizați să folosim acest furnizor, inclusiv accesul entității sale din India (Zoho
+    Corporation Private Limited), numai pentru asistență tehnică, pe baza clauzelor contractuale
+    standard ale Comisiei Europene încheiate între entitățile Zoho (India nu beneficiază de o decizie
+    de adecvare). Vă informăm prin e-mail despre orice înlocuire a acestui furnizor sau adăugare a
+    altuia, de îndată ce aflăm de ea și înainte de a-i trimite materialele dumneavoastră. Puteți
+    obiecta în 15 zile; în acest caz nu ne mai trimiteți materiale de depanare pe această cale, iar
+    cele deja primite se șterg potrivit punctului „Durata”. Contractul dintre Furnizor și Zoho îi
+    impune acesteia obligații de protecție a datelor echivalente celor din prezenta secțiune (art. 28
+    alin. (4) GDPR). Orice alt transfer în afara Spațiului Economic
+    European se face numai cu garanțiile prevăzute de capitolul V GDPR. Dacă alegeți să ne trimiteți
+    fișiere mari printr-un serviciu de transfer de fișiere, acesta este ales și contractat de
+    dumneavoastră, acționează pentru dumneavoastră și nu este persoană împuternicită a Furnizorului;
+    materialelor preluate de acolo li se aplică prezenta secțiune.</li>
+  <li><strong>Asistența:</strong> vă ajutăm, în măsura posibilului, să răspundeți cererilor
+    persoanelor vizate și să vă îndepliniți obligațiile de la art. 32–36 GDPR și vă notificăm fără
+    întârzieri nejustificate orice încălcare a securității acestor materiale.</li>
+  <li><strong>Informarea și auditul:</strong> vă punem la dispoziție, la cerere, informațiile
+    necesare pentru a demonstra respectarea obligațiilor din prezenta secțiune și vă informăm imediat
+    dacă, în opinia noastră, o instrucțiune a dumneavoastră încalcă GDPR sau alte dispoziții privind
+    protecția datelor. Un audit sau o inspecție, efectuate de dumneavoastră ori de un auditor mandatat de dumneavoastră și ținut de
+    confidențialitate, au loc numai dacă aceste informații nu sunt suficiente sau dacă o autoritate de
+    supraveghere o cere, pe cheltuiala dumneavoastră, în timpul programului de lucru, fără acces la
+    datele altor clienți, cu un preaviz de cel puțin 30 de zile și cel mult o dată pe an. După o
+    încălcare a securității materialelor sau la cererea unei autorități de supraveghere, preavizul
+    poate fi mai scurt, iar limita anuală nu se aplică.</li>
+</ul>
+<p>Regulile de mai sus se aplică și datelor pe care le vedem în timpul unei sesiuni de asistență la
+distanță oferite la cererea Clientului. Programul de asistență la distanță este ales de
+dumneavoastră și pornit pe calculatorul dumneavoastră; furnizorul lui acționează pentru
+dumneavoastră și nu este persoană împuternicită a Furnizorului.</p>
+<p>Vă recomandăm să ne trimiteți, ori de câte ori este posibil, materiale anonimizate sau baze de
+date de test și să nu ne trimiteți pe e-mail baze de date cu date salariale sau coduri numerice
+personale decât dacă este strict necesar.</p>
+<p>Detalii complete și modul de exercitare a drepturilor: <strong>contact@bulkreporter.ro</strong>.</p>
+
+<h2>13. Legea aplicabilă și litigiile</h2>
+<p>Acești termeni și contractele încheiate pe baza lor sunt guvernate de legea română.</p>
+<p>Părțile încearcă să soluționeze amiabil orice neînțelegere, în 30 de zile de la data la care una
+dintre ele o notifică celeilalte. Această încercare nu este o condiție prealabilă sesizării
+instanței.</p>
+<p>Litigiile se judecă de instanțele competente de la sediul Furnizorului.</p>
+
+<h2>14. Dispoziții finale</h2>
+<p><strong>Modificarea termenilor.</strong> Furnizorul poate modifica acești termeni. O versiune
+nouă a termenilor se aplică numai dacă o acceptați, la instalarea unei versiuni noi a Aplicației
+sau în celelalte moduri de la începutul acestor termeni.
+Dacă nu o acceptați, nu instalați versiunea nouă: licența deja plătită nu încetează, iar utilizarea
+versiunii instalate rămâne guvernată de termenii acceptați anterior. O reînnoire a licenței se
+acordă potrivit versiunii termenilor în vigoare la data reînnoirii. Fiecare versiune a termenilor
+rămâne publicată la o adresă permanentă, care cuprinde data ei.</p>
+<p><strong>Contractul semnat.</strong> Un contract semnat cu Furnizorul pentru Aplicație
+prevalează, pentru perioada de după semnarea lui, în privința aspectelor pe care le reglementează;
+în rest, se completează cu prezentele condiții.</p>
+<p><strong>Prevederile care rămân aplicabile.</strong> Secțiunile 6, 7, 8, 11, 12, 13 și 14 rămân
+aplicabile și după încetarea dreptului de utilizare.</p>
+<p><strong>Nulitatea parțială.</strong> Dacă o prevedere a acestor termeni este nulă sau
+inaplicabilă, în tot sau în parte, celelalte prevederi rămân valabile, iar prevederea în cauză se
+aplică în cea mai mare măsură permisă de lege.</p>
+<p><strong>Consumatorii.</strong> Dacă, în pofida declarației de la începutul acestor termeni, ați
+încheiat contractul în calitate de consumator, prezentele condiții nu vă restrâng drepturile pe care
+legea vi le acordă în mod imperativ.</p>
+<p><strong>Forța majoră.</strong> Niciuna dintre părți nu răspunde pentru neexecutarea obligațiilor
+sale cauzată de forță majoră sau de caz fortuit (art. 1351 Cod civil), cât timp acestea durează.</p>
+<p><strong>Notificările.</strong> Notificările către Furnizor se trimit la
+<strong>contact@bulkreporter.ro</strong>. Notificările Furnizorului către dumneavoastră se trimit la
+adresa de e-mail de pe care ați trimis cererea de Cheie de Licență sau la cea pe care ne-ați
+comunicat-o ulterior, în scris. Dacă Furnizorul nu are o adresă de e-mail a dumneavoastră,
+notificările se fac prin publicare pe pagina BulkBackup,
+<a href="/tools/backup/">bulkreporter.ro/tools/backup</a>.</p>
+<p><strong>Cesiunea.</strong> Nu puteți ceda drepturile sau obligațiile din acești termeni fără
+acordul scris al Furnizorului. Furnizorul poate ceda contractul unui succesor al activității sale
+legate de Aplicație; prin acceptarea acestor termeni, vă dați de acum acordul la o asemenea cesiune,
+care vă va fi notificată.</p>
+<p><strong>Limba.</strong> Acești termeni sunt redactați în limba română. Dacă există și o
+traducere, versiunea în limba română prevalează.</p>
+
+<p class="disclaimer">BulkBackup este un produs independent, dezvoltat de ACS SOFT CONSULT SRL.
+Nu suntem afiliați, asociați, autorizați sau sponsorizați de SAGA Software SRL și nu avem nicio
+legătură comercială cu aceasta. SAGA este marcă înregistrată a SAGA Software SRL. Denumirea este
+folosită aici exclusiv în scop descriptiv, pentru a indica programul cu care aplicația este
+compatibilă.</p>
+  <hr class="rule">
+  <p><a href="/tools/backup/">&larr; Înapoi la pagina BulkBackup</a></p>
+</body>
+</html>
