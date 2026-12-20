@@ -97,14 +97,14 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 
     <!-- Open Graph -->
     <meta property="og:title" content="14 zile de test gratuit">
-    <meta property="og:description" content="Generator de rapoarte bulk pentru Saga 3.x, 38 de rapoarte, multi-firmă, multi-lună, dintr-o singură rulare.">
+    <meta property="og:description" content="Generator de rapoarte bulk pentru Saga 3.x, 39 de rapoarte, multi-firmă, multi-lună, dintr-o singură rulare.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://bulkreporter.ro/">
     <!-- ?v= is a cache-buster, not a file. Facebook and X key their image
          caches on this URL, so re-rendering og-image.png is invisible to them
          until the URL changes: a re-scrape refreshes the tags below but keeps
          serving the blob already fetched. Bump v on every reshoot of the card. -->
-    <meta property="og:image" content="https://bulkreporter.ro/images/og-image.png?v=6">
+    <meta property="og:image" content="https://bulkreporter.ro/images/og-image.png?v=7">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Bulk Reporter: rapoarte bulk din Saga 3.x">
@@ -112,8 +112,8 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
     <!-- Twitter / X card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="14 zile de test gratuit">
-    <meta name="twitter:description" content="Generator de rapoarte bulk pentru Saga 3.x, 38 de rapoarte, multi-firmă, multi-lună, dintr-o singură rulare.">
-    <meta name="twitter:image" content="https://bulkreporter.ro/images/og-image.png?v=6">
+    <meta name="twitter:description" content="Generator de rapoarte bulk pentru Saga 3.x, 39 de rapoarte, multi-firmă, multi-lună, dintr-o singură rulare.">
+    <meta name="twitter:image" content="https://bulkreporter.ro/images/og-image.png?v=7">
 
     <title>Bulk Reporter | ACS Soft</title>
 
@@ -1901,7 +1901,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
                     <h1 class="hero__title">Rapoarte bulk din Saga, multi-firmă, multi-lună, dintr-o singură rulare</h1>
                     <div class="divider divider--blue"></div>
                     <p class="hero__description">
-                        Generați 38 de rapoarte contabile (balanțe, jurnal, registru de casă/bancă și mai multe) direct din bazele de date Saga 3.x, pentru zeci de firme și luni odată, în CSV, JSON, XLSX sau PDF.
+                        Generați 39 de rapoarte contabile (balanțe, jurnal, registru de casă/bancă și mai multe) direct din bazele de date Saga 3.x, pentru zeci de firme și luni odată, în CSV, JSON, XLSX sau PDF.
                     </p>
                     <div class="hero__actions">
                         <a href="/dl/BulkReporter-Setup.exe" download="BulkReporter-Setup-1.39.0.exe" class="btn-primary">
@@ -1909,6 +1909,8 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
                             <span class="btn-primary__arrow">&rarr;</span>
                         </a>
                         <span class="hero__meta">Versiune 1.39.0 &bull; Windows 10/11 &bull; 14 zile gratuit</span>
+                        <!-- #1849 (app): remove after 31.01.2027 -->
+                        <span class="hero__meta">Dacă perioada de probă s-a încheiat înainte de 4 decembrie 2026, se prelungește o singură dată, până pe 31 ianuarie 2027 inclusiv.</span>
                     </div>
                 </div>
                 <div class="hero__visual">
@@ -2065,6 +2067,14 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
                     <details class="report-card__more">
                         <summary>Mai multe</summary>
                         <p class="report-card__long">Câte note contabile și câte rânduri are registrul jurnal al fiecărei firme, pe fiecare lună a perioadei alese. Rulat pentru mai multe firme, arată într-un singur tabel care client și care lună au cel mai mult de lucru.</p>
+                    </details>
+                </div>
+                <div class="report-card" data-report="nrdoc">
+                    <div class="report-card__name">Număr documente și operațiuni</div>
+                    <div class="report-card__detail">Câte documente de intrare și de ieșire și câte operațiuni de bancă, casă și deconturi, pe firmă și pe lună.</div>
+                    <details class="report-card__more">
+                        <summary>Mai multe</summary>
+                        <p class="report-card__long">Câte documente de intrare și de ieșire și câte operațiuni de bancă, casă și deconturi are fiecare firmă, pe fiecare lună a perioadei alese, cu totalul și media lunară. Rulat pentru mai multe firme, arată într-un singur tabel volumul fiecărui client, de exemplu când stabiliți onorariul.</p>
                     </details>
                 </div>
                 <div class="report-card" data-report="activitate">
