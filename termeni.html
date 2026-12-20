@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Termeni și condiții | Bulk Reporter</title>
-  <meta name="terms-version" content="2026-12-03">
+  <meta name="terms-version" content="2026-12-20">
 
   <!-- Favicon - brand mark (white grid on #0066CC) -->
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -36,7 +36,7 @@
 <body>
 <h1>Termeni de licențiere și utilizare</h1>
 <p class="lead"><strong>Bulk Reporter</strong> &middot; în vigoare din
-3 decembrie 2026 &middot; ACS SOFT CONSULT SRL &middot; contact@bulkreporter.ro</p>
+20 decembrie 2026 &middot; ACS SOFT CONSULT SRL &middot; contact@bulkreporter.ro</p>
 
 <p>Acești termeni se aplică instalării și utilizării aplicației
 <strong>Bulk Reporter</strong> („Aplicația"), destinată utilizării împreună cu programul de
@@ -105,7 +105,10 @@ dumneavoastră.</p>
 <p><strong>Aplicația rulează local și citește bazele de date Saga în regim exclusiv de
 citire.</strong> Nu creează, nu modifică și nu șterge nimic în Saga.</p>
 <p><strong>Datele contabile și rapoartele generate nu sunt transmise Furnizorului.</strong>
-Generarea rapoartelor funcționează fără conexiune la internet.</p>
+Generarea rapoartelor funcționează fără conexiune la internet. Singurele numere calculate
+din datele Saga care ies din calculator sunt cele ale verificării legăturilor dintre
+operațiunile bancare și facturi, descrisă la secțiunea 5: numai totaluri, fără conținutul
+bazelor de date.</p>
 <p><strong>Activarea licenței nu necesită conexiune la internet.</strong> Cheia de Licență
 este verificată local, la fiecare pornire, iar Aplicația nu se conectează la niciun server
 pentru activare. Cererea de Cheie de Licență pleacă numai când o trimiteți dumneavoastră:
@@ -115,10 +118,14 @@ e-mail ori ca text copiat.</p>
 <ul>
   <li>legătura cu serverul Saga, când bazele de date nu sunt pe acest calculator;</li>
   <li>verificarea actualizărilor, la fiecare pornire;</li>
-  <li>telemetria descrisă la secțiunea 5, cât timp este activată;</li>
+  <li>telemetria și verificarea legăturilor dintre operațiunile bancare și facturi,
+    descrise la secțiunea 5, cât timp sunt activate;</li>
   <li>trimiterea cererii de Cheie de Licență, când o trimiteți dumneavoastră;</li>
   <li>trimiterea rapoartelor pe e-mail și verificarea setărilor de e-mail, când alegeți
     dumneavoastră să le trimiteți sau să le verificați;</li>
+  <li>căutarea la ANAF, după codul fiscal, a denumirii firmelor importate din Saga Web fără
+    denumire, când apăsați „Caută denumirea la ANAF”; cererea pleacă direct către ANAF și
+    nu trece prin serverele Furnizorului;</li>
   <li>marca temporală a semnăturii PDF, dacă ați configurat un server de marcare
     temporală.</li>
 </ul>
@@ -174,6 +181,30 @@ se aplică imediat: din acel moment Aplicația nu mai înregistrează și nu mai
 eveniment de utilizare, iar evenimentele deja înregistrate și netransmise se șterg. Alegerea se reține pentru
 calculator, nu pentru contul Windows, deci se aplică tuturor utilizatorilor aceluiași
 calculator. Aplicația funcționează identic.</p>
+<p><strong>Verificarea legăturilor dintre operațiunile bancare și facturi.</strong> Separat
+de telemetria de mai sus, Aplicația include o verificare a legăturilor dintre plățile și
+încasările bancare și facturi. Este activată implicit și pornește automat, după ce o rulare
+de raport s-a încheiat, cel mult o dată la 30 de zile și nu mai devreme de 7 zile după ce
+o notificare din pagina principală a Aplicației v-a informat pentru prima dată despre ea.
+Verificarea citește bazele de date Saga ale firmelor numai în regim de citire și transmite
+<strong>numai numere, grupate pe cabinet și nu pe firmă</strong>: de exemplu câte plăți și
+încasări bancare, de la 1 ianuarie 2025 până la sfârșitul lunii de dinaintea lunii
+precedente, sunt legate de facturi (integral, parțial, în valută sau de mai multe facturi),
+cele din lunile mai recente fiind numărate separat; câte firme se încadrează în fiecare
+interval de procent de operațiuni legate; câte firme au fost analizate, sărite sau excluse
+ca duplicat; câte rânduri bancare și de parteneri au fost numărate; perioada, versiunea
+Aplicației și a sistemului de operare. Se transmite și un <strong>cod aleatoriu al
+verificării</strong>, diferit de identificatorul calculatorului și de Cheia de Licență.</p>
+<p>Verificarea <strong>nu transmite denumiri de firme, CUI-uri, IBAN-uri, nume de parteneri,
+sume, numere de documente, nume de fișiere sau de foldere, adrese de e-mail, numele
+calculatorului sau al contului Windows ori alt conținut al bazelor de date</strong>. Adresa IP
+nu se păstrează și nu se deduce din ea nicio localizare. Dacă sunt analizate mai puțin de
+5 firme, nu se transmite nimic. În Setări › Confidențialitate puteți vedea oricând „Ce se
+trimite exact” și „Ultimul rezultat trimis”. <strong>Puteți dezactiva verificarea oricând din
+Setări › Confidențialitate.</strong> Dezactivarea se aplică imediat: rezultatul aflat în
+așteptare și codul aleatoriu al verificării se șterg, iar Aplicația funcționează identic.
+Datele transmise se păstrează 24 de luni, apoi rămân doar totaluri; ștergerea lor se poate
+cere la contact@bulkreporter.ro, cu codul verificării.</p>
 
 <h2>6. Garanție</h2>
 <p>Furnizorul garantează că Aplicația corespunde, în mod substanțial, descrierii publicate,
@@ -227,7 +258,8 @@ contract</strong>: 12 luni de la data cererii; <strong>datele din facturi</stron
 la închiderea exercițiului financiar, potrivit legislației contabile;
 <strong>telemetria</strong>: cât timp o păstrează serviciul de analiză, potrivit politicii
 acestuia; Furnizorul nu îi stabilește un termen propriu, însă o șterge la cererea
-dumneavoastră, potrivit drepturilor de mai jos. Jurnalele locale rămân pe calculatorul
+dumneavoastră, potrivit drepturilor de mai jos; <strong>rezultatele verificării legăturilor
+dintre operațiunile bancare și facturi</strong>: 24 de luni, apoi rămân doar totaluri. Jurnalele locale rămân pe calculatorul
 dumneavoastră 30 de zile, conform secțiunii 4.</p>
 <p>Dacă alegeți să ne trimiteți, pentru depanare, jurnale sau o copie a unei baze de date,
 prelucrăm acele materiale <strong>numai în calitate de persoană împuternicită de
